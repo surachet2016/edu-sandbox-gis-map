@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ต้นแบบหน้าจอ EDU-Sandbox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div class="sim" role="note">ต้นแบบหน้าจอ · ข้อมูลทั้งหมดเป็นข้อมูลจำลอง ชื่อโรงเรียนและนักเรียนเป็นชื่อสมมติ ไม่ใช่ข้อมูลจริง</div>
+  <div class="top">
+    <h1>EDU-Sandbox นราธิวาส</h1>
+    <label>โรงเรียน <select id="school" aria-label="เลือกโรงเรียน"></select></label>
+    <label>ผู้ใช้ (จำลองบทบาท) <select id="role" aria-label="เลือกบทบาท"></select></label>
+    <span class="asof" id="asof"></span>
+  </div>
+  <nav class="side" id="side" aria-label="เมนูหลัก"></nav>
+  <main id="view" aria-live="polite"></main>
+  <nav class="bottom" id="bottom" aria-label="เมนูหลัก (มือถือ)"></nav>
+</div>
+<button class="btn" id="chat-btn" aria-label="ถามผู้ช่วย AI">ถาม AI</button>
+<div class="card" id="chat" hidden></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="privacy.js"></script>
+<script src="data.js"></script>
+<script src="schools-geo.js"></script>
+<script src="published.js"></script>
+<script src="views.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
