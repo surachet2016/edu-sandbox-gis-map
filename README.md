@@ -6,3 +6,5 @@
 
 ไม่มีข้อมูลรายบุคคลของนักเรียน ฐานข้อมูล RAG หรือไฟล์ที่ได้รับจากโรงเรียนใน repo นี้
 เว็บเป็นไฟล์ static ตั้งค่า Vercel เป็น Framework: Other และไม่ต้องมี build command
+
+เว็บ: https://edu-sandbox-gis-map.vercel.app (deploy อัตโนมัติเมื่อ push ขึ้น main)
