@@ -1,45 +1,45 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EDU-Sandbox: แผนที่โรงเรียน 30 โรง นราธิวาส</title>
+<title>ระบบสารสนเทศภูมิศาสตร์สถานศึกษานำร่อง พื้นที่นวัตกรรมการศึกษาจังหวัดนราธิวาส</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 <style>
 html,body{height:100%;margin:0;font-family:system-ui,"Noto Sans Thai",sans-serif;font-size:14px}
-#app{display:flex;height:100%;position:relative}
+body{display:flex;flex-direction:column}#app{display:flex;flex:1;min-height:0;position:relative}
 #side{width:340px;overflow:auto;border-right:1px solid #ddd;background:#fafafa;flex:none}
-#side h1{font-size:16px;margin:12px 12px 4px;line-height:1.3}
-#side .sub{margin:0 12px 8px;color:#555;font-size:12px}
-#q{width:calc(100% - 24px);margin:4px 12px 8px;padding:6px 8px;border:1px solid #bbb;border-radius:6px;font:inherit;box-sizing:border-box}
-.sec{border-top:1px solid #e3e3e3;padding:8px 12px}
-.sec h2{font-size:13px;margin:0 0 6px;color:#333}
-.sum{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center;font-size:11px}
-.sum div{background:#fff;border:1px solid #ddd;border-radius:6px;padding:4px 2px;line-height:1.25}.sum b{display:block;font-size:17px}
-.chk{display:flex;align-items:center;gap:6px;padding:2px 0;cursor:pointer}.chk input{margin:0}
-.grp>summary{display:flex;align-items:center;gap:6px;cursor:pointer;padding:4px 0;list-style:none}
-.grp>summary::-webkit-details-marker{display:none}
-.grp .caret{font-size:10px;color:#777;width:10px}.grp[open] .caret{transform:rotate(90deg)}
-.grp .cnt{margin-left:auto;color:#666;font-size:12px}
 .sw{display:inline-block;line-height:0}
-.item{padding:5px 8px 5px 30px;border-top:1px solid #f0f0f0;cursor:pointer;font-size:13px}
-.item:hover{background:#eef3fb}.item small{color:#666;display:block}.item.off{opacity:.35}
 #map{flex:1}
 #tog{display:none}
 .dlab span{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;font-size:11.5px;font-weight:600;color:#0d47a1;background:rgba(255,255,255,.82);padding:1px 6px;border-radius:9px;border:1px solid #0d47a1}.pin{background:none;border:0}.pin svg{display:block;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45))}
 .legend{background:#fff;padding:8px 10px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);line-height:1.7;font-size:12px}
 .legend .pi{display:inline-block;vertical-align:middle;margin-right:6px;line-height:0}
-.legend h4{margin:4px 0 2px;font-size:12px}
+.legend{max-height:70vh;overflow:auto}.legend summary{cursor:pointer;font-weight:700;list-style:none;white-space:nowrap}.legend summary::-webkit-details-marker{display:none}.legend summary::after{content:" ▲";font-size:10px;color:#666}.legend details[open]>summary::after{content:" ▼"}.legend h4{margin:4px 0 2px;font-size:12px}
 .pop b{font-size:14px}.pop table{border-collapse:collapse;margin-top:4px}.pop td{padding:1px 6px 1px 0;vertical-align:top;font-size:12px}
 .warn{color:#b3261e}
 @media (max-width:760px){#side{position:absolute;z-index:1000;height:100%;width:85%;max-width:340px;transform:translateX(-100%);transition:transform .2s}#side.open{transform:none;box-shadow:2px 0 8px rgba(0,0,0,.3)}#tog{display:block;position:absolute;z-index:1001;left:10px;top:10px;padding:8px 12px;border:0;border-radius:8px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);font:inherit}}
-</style></head><body><div id="app">
+.marker-cluster.dim{opacity:.3}.marker-cluster.hot{box-shadow:0 0 0 3px #ffb300}
+#side{background:#eef1f6}
+.hero{background:linear-gradient(135deg,#0f2a5c,#1d4e9e);color:#fff;padding:12px 16px;text-align:center;flex:none}.hero h1{font-size:22px;line-height:1.35;margin:0}.hero .subtitle{margin:2px 0 0;font-size:15px;opacity:1}.hero p#total{margin:4px 0 0;font-size:12px;opacity:.85}
+.bar{padding:10px 12px 2px}.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d5dbe5;border-radius:10px;padding:0 10px}.search:focus-within{border-color:#1d4e9e;box-shadow:0 0 0 3px rgba(29,78,158,.15)}.search svg{width:16px;height:16px;fill:none;stroke:#7a869a;stroke-width:2.2;flex:none}#q{flex:1;border:0;outline:0;background:none;font:inherit;padding:8px 0;min-width:0}
+.tools{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:#55607a}.seg{display:flex;background:#dde3ee;border-radius:9px;padding:2px}.seg button{border:0;background:none;border-radius:7px;padding:4px 14px;font:inherit;color:#44506a;cursor:pointer}.seg button[aria-pressed="true"]{background:#fff;color:#0f2a5c;font-weight:600;box-shadow:0 1px 3px rgba(15,42,92,.2)}#reset{margin-left:auto;border:0;background:none;font:inherit;color:#1d4e9e;text-decoration:underline;cursor:pointer;padding:0}
+.card{display:block;background:#fff;margin:10px 12px;border-radius:12px;padding:10px 12px;box-shadow:0 1px 3px rgba(15,42,92,.12)}.card h2{display:inline;font-size:13px;margin:0;color:#0f2a5c}.card h2 small{font-weight:400;color:#8a94a8;margin-left:6px}details.card>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}details.card>summary::-webkit-details-marker{display:none}details.card>summary::after{content:"▾";color:#8a94a8;transition:transform .15s}details.card:not([open])>summary::after{transform:rotate(-90deg)}details.card>summary+div{margin-top:6px}
+.sum{display:flex;gap:6px;margin-top:8px}.sum button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;background:#f4f7fc;border:1.5px solid #1d4e9e;border-radius:10px;padding:8px 2px 6px;font:inherit;font-size:11px;color:#33405c;cursor:pointer}.sum button[hidden]{display:none}.sum button svg{display:block}.sum b{font-size:18px;color:#0f2a5c;line-height:1.1}.sum button[aria-pressed="false"]{background:#fff;border-color:#dde3ee;opacity:.45}
+.grp{border-top:1px solid #edf0f5}.grp>summary{display:flex;align-items:center;gap:8px;cursor:pointer;padding:8px 4px;list-style:none;border-radius:8px}.grp>summary:hover{background:#f4f7fc}.grp>summary::-webkit-details-marker{display:none}.grp .caret{font-size:9px;color:#8a94a8;width:10px}.grp[open] .caret{transform:rotate(90deg)}.grp input{margin:0;accent-color:#1d4e9e}.grp>summary small{color:#6b768c;font-size:11.5px}.grp>summary small:empty{display:none!important}.name{cursor:pointer;flex:1;min-width:0;line-height:1.35}.name:hover b{text-decoration:underline}.grp .cnt{margin-left:auto;white-space:nowrap;font-size:11.5px;color:#0f2a5c;background:#e8edf7;border-radius:999px;padding:1px 9px}.grp.off>summary{opacity:.45}
+.item{padding:6px 8px 6px 34px;border-top:1px solid #f2f4f8;cursor:pointer;font-size:12.5px}.item:hover{background:#f4f7fc}.item small{color:#6b768c;display:block}.item.off{opacity:.35}
+.focus{background:#fff6d6!important;box-shadow:inset 4px 0 0 #ffb300}
+.nojoin{border-top:1px solid #edf0f5;padding:8px 4px 2px;font-size:11.5px;color:#6b768c}.nojoin div{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}.none{border:1px dashed #aab2c0;background:#f6f7f9;border-radius:999px;padding:2px 10px;font:inherit;color:#555;cursor:pointer}
+.legend .note{max-width:210px;font-size:11px;color:#666;line-height:1.45;margin-top:4px}
+@media (max-width:760px){.hero{padding:8px 10px}.hero h1{font-size:15px}.hero .subtitle{font-size:12px}}
+</style></head><body><header class="hero"><h1>ระบบสารสนเทศภูมิศาสตร์<wbr>สถานศึกษานำร่อง</h1><p class="subtitle">พื้นที่นวัตกรรมการศึกษาจังหวัดนราธิวาส</p><p id="total"></p></header>
+<div id="app">
 <button id="tog">☰ ชั้นข้อมูล</button>
-<div id="side"><h1>แผนที่โรงเรียนในโครงการ 30 โรง จังหวัดนราธิวาส</h1>
-<div class="sub">สีหมุด = เขต/สังกัด · ขนาดหมุด = ขนาดโรงเรียนตามเกณฑ์ ข (BIG DATA เขตพื้นที่ ภาคเรียน 2569-1) · ขอบแดง = พิกัดต้องตรวจ · หมุดเทาขอบประ = ยังไม่มีข้อมูลขนาด</div>
-<input id="q" type="search" placeholder="ค้นหาชื่อโรงเรียน" aria-label="ค้นหาชื่อโรงเรียน">
-<div class="sec"><h2>จำนวนโรงเรียนตามขนาด (ตามที่เลือกแสดง)</h2><div class="sum" id="sum"></div></div>
-<div class="sec"><h2>ขนาดโรงเรียน</h2><div id="sizes"></div></div>
-<div class="sec"><h2>ชั้นข้อมูล เขต/สังกัด</h2><div id="groups"></div></div></div>
+<div id="side">
+<div class="bar"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="ค้นหาชื่อโรงเรียน" aria-label="ค้นหาชื่อโรงเรียน"></label>
+<div class="tools"><span>สีหมุดตาม</span><div class="seg"><button type="button" data-mode="aff" aria-pressed="true">สังกัด</button><button type="button" data-mode="dist" aria-pressed="false">อำเภอ</button></div><button type="button" id="reset">ล้างตัวเลือก</button></div></div>
+<section class="card"><h2>ขนาดโรงเรียน <small>กดเพื่อเปิด/ปิด</small></h2><div class="sum" id="sum"></div></section>
+<details class="card" open><summary><h2>เขต/สังกัด</h2></summary><div id="groups"></div></details>
+<details class="card" open><summary><h2>อำเภอ</h2></summary><div id="dists"></div></details></div>
 <div id="map"></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
@@ -51,19 +51,40 @@ const COLOR={"สช.":"#0072ff","สพม.":"#ff8c00","สพป. เขต 1"
 const R={"เล็ก":20,"กลาง":28,"ใหญ่":36,"ใหญ่พิเศษ":46},NONE=20,NOSIZE='ไม่มีข้อมูล';
 function pin(col,w,bad,has){const h=Math.round(w*34/24),st=bad?'#d00000':(has?'#fff':'#777'),sw=bad?2.4:1.6;
  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="-2 -2 28 38"><path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 22 12 22s12-13 12-22C24 5.4 18.6 0 12 0z" fill="'+(has?col:'#bbb')+'" fill-opacity="'+(has?.92:.55)+'" stroke="'+st+'" stroke-width="'+sw+'"'+(has?'':' stroke-dasharray="3 2"')+'/><circle cx="12" cy="12" r="4.5" fill="#fff"/></svg>';}
+const DCOL={"เมืองนราธิวาส":"#e6194b","แว้ง":"#00641e","ยี่งอ":"#4363d8","บาเจาะ":"#ff9f1a","ระแงะ":"#911eb4","สุไหงปาดี":"#008b8b","จะแนะ":"#f032e6","ตากใบ":"#c4651a","ศรีสาคร":"#6e4b00","เจาะไอร้อง":"#000075","สุไหงโก-ลก":"#222222"};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'});
 const topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,subdomains:'abc',attribution:'&copy; OpenStreetMap, SRTM | OpenTopoMap (CC-BY-SA)'});
 const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Tiles &copy; Esri'});
 const map=L.map('map',{layers:[osm]});
 const distGroup=L.layerGroup().addTo(map);
-L.control.layers({'ถนน (OSM)':osm,'ภูมิประเทศ':topo,'ดาวเทียม':sat},{'เส้นเขตอำเภอที่มีโรงเรียน':distGroup},{position:'topright'}).addTo(map);
-const provCase=L.geoJSON(PROV,{style:{color:'#fff',weight:8,opacity:.9,fill:false},interactive:false}).addTo(map);
-const provLine=L.geoJSON(PROV,{style:{color:'#b00020',weight:3.5,opacity:1,fillColor:'#b00020',fillOpacity:.04,dashArray:null},interactive:false}).addTo(map);
+L.control.layers({'ถนน (OSM)':osm,'ภูมิประเทศ':topo,'ดาวเทียม':sat},{'เส้นเขตอำเภอ':distGroup},{position:'topright'}).addTo(map);
+// ช่วงจุด 412-417 คือเส้นเขตที่อยู่ในทะเล (ปากน้ำตากใบ ถึง ชายฝั่งด้านเหนือ) วาดเป็นเส้นประ
+const provRing=(PROV.geometry||PROV).coordinates[0].map(c=>[c[1],c[0]]);
+const provSea=provRing.slice(412,418), provLand=provRing.slice(417).concat(provRing.slice(1,413));
+const provCase=L.polyline([provLand,provSea],{color:'#fff',weight:5.5,opacity:.9,interactive:false});
+const provLine=L.polyline(provLand,{color:'#b00020',weight:2.5,opacity:1,interactive:false});
+const provFill=L.polygon(provRing,{stroke:false,fillColor:'#b00020',fillOpacity:.04,interactive:false});
+L.layerGroup([provCase,
+ provFill,
+ provLine,
+ L.polyline(provSea,{color:'#b00020',weight:2.5,opacity:1,dashArray:'8 7',lineCap:'butt',interactive:false})
+]).addTo(map);
+const distLayers={},distLabels={};
 {const nd={};DATA.features.forEach(f=>{const k=f.properties.district;nd[k]=(nd[k]||0)+1;});
- Object.keys(DIST).forEach(k=>{const g=L.geoJSON(DIST[k],{style:{color:'#0d47a1',weight:2.4,opacity:.95,dashArray:'7 5',fillColor:'#0d47a1',fillOpacity:.05},interactive:false});
-  g.addTo(distGroup);L.marker(g.getBounds().getCenter(),{interactive:false,icon:L.divIcon({className:'dlab',html:'<span>อ.'+k.replace('เมืองนราธิวาส','เมืองนราธิวาส')+' · '+(nd[k]||0)+' โรง</span>',iconSize:[0,0]})}).addTo(distGroup);});}
-const cl=L.markerClusterGroup({maxClusterRadius:38,showCoverageOnHover:false,spiderfyOnMaxZoom:true,zoomToBoundsOnClick:true}).addTo(map);
+ Object.keys(DIST).forEach(k=>{const g=L.geoJSON(DIST[k],{style:{color:'#b00020',weight:2.4,opacity:.95,dashArray:'7 5',fillColor:'#b00020',fillOpacity:.05}});distLayers[k]=g;g.on('click',()=>onlyDist(k));
+  g.addTo(distGroup);distLabels[k]=L.marker(g.getBounds().getCenter(),{interactive:false,icon:L.divIcon({className:'dlab',html:'<span>อ.'+k.replace('เมืองนราธิวาส','เมืองนราธิวาส')+' · '+(nd[k]||0)+' โรง</span>',iconSize:[0,0]})}).addTo(distGroup);});}
+// อำเภอที่ไม่มีโรงเรียนในโครงการ (เส้นเขตจาก OpenStreetMap)
+const NODIST={"รือเสาะ":{"type":"MultiPolygon","coordinates":[[[[101.60099,6.31784],[101.59685,6.31721],[101.59056,6.31445],[101.58327,6.31294],[101.57818,6.31274],[101.57377,6.31409],[101.56803,6.31434],[101.56296,6.31569],[101.56076,6.31747],[101.55901,6.32013],[101.54792,6.32732],[101.54627,6.3274],[101.54525,6.32465],[101.54088,6.32486],[101.54071,6.32313],[101.53951,6.32397],[101.53804,6.3222],[101.53764,6.32056],[101.53659,6.32091],[101.53588,6.31947],[101.53456,6.31905],[101.53345,6.3194],[101.53411,6.31749],[101.53263,6.31691],[101.53298,6.31532],[101.53241,6.31384],[101.53102,6.31378],[101.52969,6.31544],[101.52939,6.31452],[101.52774,6.31509],[101.5245,6.31326],[101.52102,6.31377],[101.52042,6.31146],[101.51889,6.31101],[101.5187,6.31245],[101.51717,6.31186],[101.51707,6.31298],[101.51506,6.31286],[101.51343,6.31416],[101.51395,6.31527],[101.51361,6.31697],[101.51222,6.31689],[101.51203,6.31784],[101.51114,6.31768],[101.51043,6.31935],[101.50688,6.32167],[101.50682,6.32227],[101.50784,6.32244],[101.5077,6.32325],[101.50552,6.32418],[101.50426,6.32322],[101.49917,6.32234],[101.49301,6.31868],[101.49248,6.31536],[101.49495,6.31343],[101.49592,6.31334],[101.49755,6.31439],[101.50005,6.31265],[101.50168,6.31058],[101.50298,6.30605],[101.50544,6.30364],[101.50618,6.29925],[101.50551,6.29821],[101.50045,6.2962],[101.50052,6.29432],[101.49713,6.2912],[101.49567,6.28845],[101.49672,6.28248],[101.49511,6.27888],[101.49383,6.27765],[101.49175,6.27809],[101.48662,6.27058],[101.48618,6.26155],[101.48744,6.25731],[101.49018,6.25482],[101.48912,6.25329],[101.48425,6.25177],[101.48139,6.25222],[101.45757,6.26007],[101.45491,6.25809],[101.45202,6.25303],[101.4511,6.24596],[101.44379,6.24047],[101.44112,6.23628],[101.43999,6.2312],[101.43669,6.23387],[101.43449,6.23454],[101.43028,6.23302],[101.4283,6.23303],[101.42522,6.23746],[101.42302,6.23857],[101.42149,6.24168],[101.41995,6.24257],[101.41796,6.24213],[101.4153,6.24016],[101.41064,6.23487],[101.39844,6.23143],[101.40337,6.23974],[101.40045,6.24274],[101.39739,6.24298],[101.39504,6.24578],[101.39559,6.24826],[101.39716,6.25028],[101.3968,6.25364],[101.40003,6.25632],[101.40079,6.25804],[101.40016,6.26668],[101.40265,6.27118],[101.40266,6.27298],[101.39975,6.27713],[101.39918,6.28276],[101.39626,6.2845],[101.39499,6.28609],[101.39548,6.2939],[101.39363,6.30066],[101.39878,6.30754],[101.3998,6.31131],[101.4,6.31583],[101.39976,6.31779],[101.3987,6.31953],[101.38964,6.32646],[101.38816,6.33018],[101.38765,6.33658],[101.38907,6.34041],[101.39344,6.3435],[101.39737,6.3495],[101.39766,6.3584],[101.3986,6.35954],[101.40414,6.36288],[101.40938,6.36823],[101.41433,6.36994],[101.41701,6.37269],[101.41725,6.37594],[101.41977,6.38283],[101.41941,6.39089],[101.41193,6.39584],[101.41171,6.3966],[101.41341,6.39891],[101.41863,6.40129],[101.42193,6.40688],[101.42195,6.41043],[101.42511,6.4143],[101.42488,6.41514],[101.42234,6.41721],[101.42433,6.42196],[101.43493,6.42924],[101.44282,6.42823],[101.4564,6.43178],[101.4578,6.43152],[101.45898,6.43047],[101.46204,6.42521],[101.46387,6.42365],[101.46552,6.42325],[101.467,6.42372],[101.46917,6.42618],[101.46981,6.42892],[101.46795,6.4325],[101.46757,6.43838],[101.46439,6.4431],[101.46605,6.45012],[101.46552,6.45157],[101.4627,6.45418],[101.46293,6.45757],[101.46531,6.46212],[101.46301,6.4658],[101.46467,6.46593],[101.46697,6.46458],[101.47716,6.46415],[101.48671,6.4629],[101.48949,6.45985],[101.49391,6.4568],[101.49749,6.45609],[101.49891,6.45483],[101.50277,6.45438],[101.50762,6.45129],[101.51434,6.45891],[101.52351,6.46568],[101.52883,6.46582],[101.53297,6.46831],[101.53578,6.46843],[101.53756,6.47281],[101.54071,6.47562],[101.54122,6.4772],[101.54276,6.47816],[101.5427,6.48045],[101.54589,6.48112],[101.54707,6.48336],[101.54888,6.48287],[101.54971,6.48153],[101.55229,6.48176],[101.55684,6.48452],[101.55763,6.48623],[101.55902,6.48725],[101.56152,6.48768],[101.56209,6.48862],[101.56182,6.49062],[101.56293,6.49234],[101.56343,6.49487],[101.56864,6.49848],[101.57371,6.49866],[101.57877,6.5046],[101.58199,6.51194],[101.58474,6.51237],[101.59076,6.51208],[101.59245,6.51146],[101.59442,6.50941],[101.59842,6.50815],[101.60105,6.50539],[101.60087,6.50392],[101.60488,6.50219],[101.6078,6.49823],[101.60782,6.49606],[101.6068,6.49415],[101.60813,6.49146],[101.61152,6.49082],[101.61436,6.48922],[101.61933,6.48441],[101.626,6.48178],[101.63113,6.47612],[101.63438,6.4753],[101.63567,6.47411],[101.63687,6.46697],[101.6332,6.4609],[101.63505,6.45658],[101.63411,6.45351],[101.63694,6.44726],[101.63758,6.44089],[101.63931,6.43729],[101.6417,6.43501],[101.64627,6.43279],[101.64742,6.43159],[101.64702,6.42099],[101.64378,6.41363],[101.64295,6.40831],[101.63179,6.40572],[101.62788,6.40222],[101.62332,6.40034],[101.62323,6.39864],[101.62562,6.39597],[101.6259,6.39448],[101.62851,6.39029],[101.62821,6.38871],[101.62528,6.384],[101.62541,6.38195],[101.62816,6.37735],[101.63176,6.37426],[101.63224,6.37237],[101.63592,6.36896],[101.63265,6.36922],[101.62979,6.37083],[101.62757,6.37119],[101.62425,6.36894],[101.62267,6.36466],[101.62002,6.3651],[101.61831,6.36458],[101.6161,6.366],[101.61415,6.36601],[101.61182,6.36335],[101.6073,6.36103],[101.60633,6.35982],[101.60554,6.35854],[101.60563,6.35629],[101.6064,6.35432],[101.60837,6.3532],[101.6106,6.35309],[101.61318,6.34413],[101.61268,6.3418],[101.61389,6.34058],[101.61384,6.33929],[101.61332,6.33785],[101.61089,6.33644],[101.6089,6.33309],[101.60532,6.33309],[101.60415,6.33237],[101.60483,6.32984],[101.60127,6.3222],[101.60103,6.32145],[101.60192,6.31969],[101.60099,6.31784]]]]},"สุคิริน":{"type":"MultiPolygon","coordinates":[[[[101.65459,5.87748],[101.65934,5.87467],[101.65928,5.87132],[101.66074,5.87064],[101.66343,5.86648],[101.66274,5.8655],[101.66013,5.86415],[101.65643,5.858],[101.65761,5.85437],[101.65999,5.85257],[101.66181,5.84786],[101.66027,5.84206],[101.65742,5.8379],[101.65901,5.83567],[101.65975,5.82792],[101.6581,5.82252],[101.65843,5.82113],[101.65777,5.81723],[101.65895,5.81416],[101.65827,5.81252],[101.65917,5.81191],[101.66038,5.81211],[101.6631,5.8149],[101.66485,5.81396],[101.66565,5.81145],[101.66817,5.80798],[101.66477,5.80134],[101.66543,5.79962],[101.66809,5.79822],[101.67059,5.79561],[101.66955,5.79093],[101.67215,5.789],[101.67273,5.78695],[101.6746,5.78685],[101.67838,5.78168],[101.6828,5.78193],[101.685,5.7834],[101.68681,5.78289],[101.68785,5.78186],[101.68955,5.77656],[101.68928,5.77456],[101.69071,5.77261],[101.69087,5.76919],[101.68977,5.76622],[101.68804,5.76447],[101.6898,5.76341],[101.69029,5.76224],[101.68988,5.76055],[101.6914,5.75929],[101.69156,5.75766],[101.69082,5.75576],[101.69131,5.7551],[101.69337,5.7549],[101.69908,5.75251],[101.70322,5.75328],[101.7077,5.75586],[101.71055,5.76275],[101.7131,5.76278],[101.71442,5.76344],[101.71598,5.76609],[101.71593,5.76977],[101.71755,5.77565],[101.71741,5.785],[101.71807,5.78781],[101.71947,5.78824],[101.72073,5.78763],[101.72186,5.78368],[101.72172,5.78168],[101.72262,5.78031],[101.72584,5.78224],[101.72715,5.78538],[101.73113,5.78381],[101.73396,5.78462],[101.73554,5.78398],[101.73643,5.78282],[101.73923,5.78246],[101.74132,5.78406],[101.74148,5.78634],[101.74466,5.79082],[101.74423,5.7926],[101.74469,5.79404],[101.7468,5.79445],[101.74834,5.79293],[101.74985,5.79528],[101.75359,5.79707],[101.75842,5.79538],[101.761,5.79524],[101.76574,5.78961],[101.76701,5.78892],[101.76918,5.789],[101.77142,5.78687],[101.77376,5.7863],[101.77481,5.78449],[101.77614,5.78447],[101.7766,5.78113],[101.77486,5.77696],[101.77416,5.77345],[101.77571,5.76841],[101.7783,5.76472],[101.78281,5.7603],[101.78763,5.75687],[101.78884,5.75438],[101.79237,5.75116],[101.79312,5.75064],[101.79453,5.75135],[101.79894,5.75052],[101.80197,5.74614],[101.8038,5.74461],[101.805,5.74394],[101.80811,5.74403],[101.80931,5.74344],[101.81218,5.74094],[101.81231,5.73942],[101.81467,5.73703],[101.81595,5.73317],[101.818,5.73298],[101.82027,5.73363],[101.82438,5.73311],[101.82647,5.73491],[101.82686,5.73841],[101.82473,5.74321],[101.82491,5.74965],[101.82404,5.75305],[101.8225,5.75385],[101.81958,5.75346],[101.81866,5.75549],[101.81938,5.75769],[101.82198,5.7592],[101.82235,5.76191],[101.82565,5.76696],[101.82466,5.76692],[101.82192,5.76911],[101.81999,5.77219],[101.81662,5.77565],[101.81028,5.779],[101.81067,5.7826],[101.80844,5.78694],[101.80578,5.7897],[101.80131,5.79097],[101.80088,5.79255],[101.80087,5.79829],[101.80401,5.80216],[101.80597,5.80168],[101.80766,5.80255],[101.81108,5.80209],[101.812,5.80333],[101.8137,5.80354],[101.81666,5.80149],[101.81771,5.80289],[101.81579,5.8127],[101.81868,5.81651],[101.81871,5.81825],[101.81824,5.82006],[101.81694,5.82132],[101.81629,5.82501],[101.81376,5.82736],[101.81078,5.83299],[101.81181,5.83896],[101.80963,5.84171],[101.80931,5.84337],[101.81051,5.84494],[101.80985,5.84646],[101.80789,5.84987],[101.8056,5.85214],[101.80488,5.85562],[101.80049,5.86317],[101.79761,5.86566],[101.79542,5.86966],[101.79772,5.87159],[101.79864,5.87338],[101.79954,5.87536],[101.79991,5.87911],[101.80193,5.88294],[101.80161,5.88654],[101.80255,5.89188],[101.80173,5.89374],[101.80208,5.89729],[101.80554,5.90089],[101.80657,5.90375],[101.8089,5.90619],[101.80944,5.90783],[101.80804,5.90869],[101.80694,5.91575],[101.80748,5.91752],[101.80575,5.92027],[101.80562,5.92208],[101.80651,5.92512],[101.80497,5.92821],[101.80516,5.93203],[101.80549,5.93378],[101.80676,5.93505],[101.80697,5.93891],[101.80508,5.94546],[101.80918,5.94953],[101.81437,5.95768],[101.81268,5.96065],[101.81259,5.96467],[101.81069,5.96778],[101.80982,5.9772],[101.80589,5.97852],[101.8046,5.97956],[101.80383,5.98638],[101.79892,5.98838],[101.79941,5.99406],[101.80152,5.99871],[101.80119,6.00211],[101.8036,6.00746],[101.80349,6.01105],[101.80319,6.01316],[101.80137,6.01527],[101.80197,6.02517],[101.80057,6.02833],[101.79449,6.03465],[101.79513,6.0366],[101.79948,6.04284],[101.80286,6.04459],[101.80509,6.04725],[101.80996,6.04977],[101.8112,6.0517],[101.81122,6.05332],[101.80939,6.06041],[101.80663,6.06584],[101.79846,6.07162],[101.79856,6.0776],[101.79913,6.07909],[101.80192,6.08142],[101.80253,6.08314],[101.80148,6.08446],[101.80112,6.08625],[101.79757,6.08891],[101.79679,6.08932],[101.79578,6.08888],[101.79181,6.08625],[101.78515,6.08637],[101.77992,6.08201],[101.77753,6.07916],[101.77341,6.07679],[101.77168,6.07679],[101.76813,6.07893],[101.76273,6.07861],[101.75737,6.08039],[101.75508,6.08036],[101.74925,6.07865],[101.74532,6.08368],[101.74371,6.08439],[101.74046,6.08414],[101.73868,6.08471],[101.73765,6.08581],[101.73588,6.08613],[101.7347,6.08495],[101.73441,6.0833],[101.73579,6.07598],[101.734,6.07286],[101.72872,6.07105],[101.72559,6.07218],[101.71988,6.07191],[101.71876,6.06703],[101.71551,6.06635],[101.7121,6.06684],[101.71027,6.06612],[101.71045,6.05937],[101.71181,6.05614],[101.71173,6.05227],[101.71293,6.05099],[101.71392,6.04769],[101.71346,6.04575],[101.70817,6.03751],[101.70084,6.03141],[101.70019,6.02798],[101.69788,6.02518],[101.69643,6.0219],[101.69604,6.02035],[101.6967,6.01474],[101.69469,6.00858],[101.6917,6.00791],[101.69017,6.00676],[101.6912,6.00388],[101.69095,6.00231],[101.68568,5.99881],[101.68063,5.99891],[101.67994,5.99741],[101.68084,5.99521],[101.67884,5.99551],[101.67912,5.99335],[101.6774,5.99344],[101.67727,5.99202],[101.67513,5.99206],[101.67567,5.98895],[101.675,5.98745],[101.67323,5.98662],[101.67339,5.98379],[101.67265,5.98156],[101.67278,5.97937],[101.67372,5.97872],[101.67432,5.977],[101.67107,5.97588],[101.66975,5.97727],[101.66941,5.97579],[101.6679,5.97456],[101.66877,5.97303],[101.66734,5.97239],[101.66775,5.97117],[101.66675,5.97077],[101.6659,5.96904],[101.66511,5.96967],[101.66416,5.96905],[101.66363,5.9673],[101.66032,5.96733],[101.66017,5.96548],[101.6613,5.96544],[101.66174,5.96358],[101.66039,5.96376],[101.66033,5.96217],[101.65943,5.96068],[101.65868,5.96028],[101.65793,5.96099],[101.65573,5.96096],[101.65776,5.95927],[101.65628,5.95781],[101.65614,5.95665],[101.65397,5.95772],[101.65391,5.95678],[101.65097,5.95622],[101.65058,5.95458],[101.65239,5.95461],[101.65204,5.95314],[101.65282,5.95176],[101.65161,5.95158],[101.65204,5.95052],[101.65162,5.94838],[101.65054,5.94851],[101.65011,5.9461],[101.64855,5.94579],[101.64996,5.94343],[101.65222,5.94155],[101.65058,5.93957],[101.65144,5.93903],[101.64949,5.93716],[101.65111,5.93628],[101.65112,5.93463],[101.64954,5.9341],[101.65013,5.93202],[101.64951,5.93055],[101.64989,5.92886],[101.64876,5.92904],[101.64769,5.92794],[101.64763,5.92881],[101.64641,5.92859],[101.6459,5.92794],[101.64607,5.92578],[101.64329,5.92631],[101.64341,5.92773],[101.64117,5.92618],[101.64059,5.92464],[101.64107,5.92278],[101.64028,5.92235],[101.64027,5.92038],[101.63921,5.92031],[101.6378,5.91719],[101.63675,5.91708],[101.63855,5.91159],[101.63647,5.90946],[101.63271,5.90912],[101.63082,5.90672],[101.62749,5.90665],[101.62057,5.901],[101.61999,5.89912],[101.61822,5.89702],[101.61902,5.89522],[101.62212,5.89562],[101.62333,5.89253],[101.62341,5.89005],[101.62187,5.88523],[101.62399,5.88148],[101.62333,5.87713],[101.63173,5.87543],[101.63392,5.87386],[101.63571,5.87371],[101.63557,5.87226],[101.63908,5.87044],[101.64103,5.87079],[101.64254,5.87021],[101.64452,5.87246],[101.64858,5.87502],[101.65168,5.87583],[101.65459,5.87748]]]]}};
+const noLayers={},noLabels={};
+Object.entries(NODIST).forEach(([k,geo])=>{const g=noLayers[k]=L.geoJSON(geo,{style:{color:'#666',weight:2.4,opacity:.95,dashArray:'7 5',fillColor:'#666',fillOpacity:.18},interactive:false}).addTo(distGroup);
+ noLabels[k]=L.marker(g.getBounds().getCenter(),{interactive:false,icon:L.divIcon({className:'dlab',html:'<span style="color:#555;border-color:#777">อ.'+k+' · ไม่เข้าร่วม</span>',iconSize:[0,0]})}).addTo(distGroup);});
+const cl=L.markerClusterGroup({maxClusterRadius:38,showCoverageOnHover:false,spiderfyOnMaxZoom:true,zoomToBoundsOnClick:true,iconCreateFunction:c=>{const n=c.getChildCount(),state=focus&&focus.type==='school'?(c.getAllChildMarkers().some(m=>hit(m.item))?' hot':' dim'):'';
+ return L.divIcon({html:'<div><span>'+n+'</span></div>',className:'marker-cluster marker-cluster-'+(n<10?'small':n<100?'medium':'large')+state,iconSize:L.point(40,40)});}}).addTo(map);
+let focus=null;
+// ขนาดใหญ่พิเศษวางแยกชั้น ไม่รวมกลุ่ม
+const big=L.layerGroup().addTo(map),layerOf=m=>m.item.size==='ใหญ่พิเศษ'?big:cl,shown=m=>layerOf(m).hasLayer(m);
+const hit=i=>!focus||(focus.type==='school'?i===focus.key:focus.type==='aff'?i.aff===focus.key:focus.type==='size'?i.size===focus.key:i.district===focus.key);
 const feats=DATA.features.slice().sort((a,b)=>(b.properties.students??-1)-(a.properties.students??-1));
 const items=[];
 feats.forEach(f=>{
@@ -81,43 +102,153 @@ feats.forEach(f=>{
   (p.note?'<tr><td>หมายเหตุ</td><td>'+esc(p.note)+'</td></tr>':'')+'</table></div>',{maxWidth:380});
  const d=document.createElement('div');d.className='item';
  d.innerHTML='<span>'+p.no+'. '+esc(p.school)+'<small>'+(has?esc(p.size_class)+' · '+p.students.toLocaleString()+' คน':'ไม่มีข้อมูลขนาด')+' · อ.'+esc(p.district)+(bad?' · <span class="warn">ต้องตรวจพิกัด</span>':'')+'</small></span>';
- d.onclick=()=>{if(!cl.hasLayer(m))return;cl.zoomToShowLayer(m,()=>{map.setView([lat,lng],Math.max(map.getZoom(),15));m.openPopup();});document.getElementById('side').classList.remove('open');};
- items.push({m,d,aff:p.affiliation,size:p.size_class||NOSIZE,name:p.school+' '+p.school_code,lat,lng});
+ d.onclick=()=>{const i=m.item;if(!shown(m))return;if(!setFocus('school',i)){map.closePopup();return;}(layerOf(m)===cl?f=>cl.zoomToShowLayer(m,f):f=>f())(()=>{map.setView([lat,lng],Math.max(map.getZoom(),15));m.openPopup();});document.getElementById('side').classList.remove('open');};
+ items.push({m,d,rad,bad,has,district:p.district,students:p.students||0,aff:p.affiliation,size:p.size_class||NOSIZE,name:p.school+' '+p.school_code,lat,lng});
+ m.item=items[items.length-1];
 });
 const affs=Object.keys(COLOR).filter(a=>items.some(i=>i.aff===a)).concat([...new Set(items.map(i=>i.aff).filter(a=>!COLOR[a]))]);
 const sizes=['เล็ก','กลาง','ใหญ่','ใหญ่พิเศษ',NOSIZE];
-const onAff=Object.fromEntries(affs.map(a=>[a,true])),onSize=Object.fromEntries(sizes.map(z=>[z,true]));
-let query='';
-const grpEl=document.getElementById('groups');
-affs.forEach(a=>{
- const det=document.createElement('details');det.className='grp';
- det.innerHTML='<summary><span class="caret">▶</span><input type="checkbox" checked aria-label="แสดง '+esc(a)+'"><span class="sw">'+pin(COLOR[a]||'#666',16,false,true)+'</span><b>'+esc(a)+'</b><span class="cnt" data-aff="'+esc(a)+'"></span></summary>';
- const cb=det.querySelector('input');cb.onclick=e=>{e.stopPropagation();onAff[a]=cb.checked;refresh();};
- items.filter(i=>i.aff===a).forEach(i=>det.appendChild(i.d));
- grpEl.appendChild(det);
-});
-const szEl=document.getElementById('sizes');
-sizes.forEach(z=>{const l=document.createElement('label');l.className='chk';
- const w=R[z]?Math.round(R[z]*.7):14;
- l.innerHTML='<input type="checkbox" checked><span class="sw">'+pin('#777',w,false,!!R[z])+'</span>'+z;
- l.querySelector('input').onchange=e=>{onSize[z]=e.target.checked;refresh();};szEl.appendChild(l);});
-document.getElementById('q').oninput=e=>{query=e.target.value.trim().toLowerCase();refresh();};
-function refresh(){
- const cnt={},per={};sizes.forEach(z=>cnt[z]=0);affs.forEach(a=>per[a]=[0,0]);
- items.forEach(i=>{
-  const match=!query||i.name.toLowerCase().includes(query),show=onAff[i.aff]&&onSize[i.size]&&match;
-  per[i.aff][1]++;
-  if(show){if(!cl.hasLayer(i.m))cl.addLayer(i.m);cnt[i.size]++;per[i.aff][0]++;}else if(cl.hasLayer(i.m))cl.removeLayer(i.m);
-  i.d.style.display=(!onSize[i.size]||!match)?'none':'';i.d.classList.toggle('off',!onAff[i.aff]);
- });
- document.getElementById('sum').innerHTML=sizes.map(z=>'<div><b>'+cnt[z]+'</b>'+(z===NOSIZE?'ไม่มีข้อมูล':'ขนาด'+z)+'</div>').join('');
- document.querySelectorAll('.cnt').forEach(e=>{const c=per[e.dataset.aff];e.textContent=c[0]+'/'+c[1]+' โรง';});
+const total=k=>items.filter(i=>i.district===k);
+const dists=Object.keys(DIST).sort((a,b)=>total(b).length-total(a).length||total(b).reduce((n,i)=>n+i.students,0)-total(a).reduce((n,i)=>n+i.students,0));
+const allOn=keys=>Object.fromEntries(keys.map(k=>[k,true]));
+const onAff=allOn(affs),onSize=allOn(sizes),onDist=allOn(dists);
+let query='',mode='aff';
+const $=id=>document.getElementById(id);
+const closeSide=()=>$('side').classList.remove('open');
+// เลือกเฉพาะรายการเดียว ถ้าเลือกอยู่แล้วให้กลับมาแสดงทั้งหมด
+function only(on,key){const keys=Object.keys(on),solo=on[key]&&keys.every(k=>k===key||!on[k]);keys.forEach(k=>on[k]=solo||k===key);}
+function onlyDist(k){focus=null;only(onDist,k);refresh();showDists();}
+function showDists(){
+ const sel=dists.filter(k=>onDist[k]);
+ if(!sel.length||sel.length===dists.length)map.fitBounds(provCase.getBounds().pad(.03));
+ else map.fitBounds(L.featureGroup(sel.map(k=>distLayers[k])).getBounds().pad(.08));
 }
+function group(type,label,on,key,onChange){
+ const det=document.createElement('details');det.className='grp';
+ det.innerHTML='<summary><span class="caret">▶</span><input type="checkbox" checked aria-label="แสดง '+esc(label)+'"><span class="sw"></span><span class="name"><b>'+esc(label)+'</b><small style="display:block"></small></span><span class="cnt"></span></summary>';
+ const cb=det.querySelector('input');cb.onclick=e=>{e.stopPropagation();on[key]=cb.checked;refresh();onChange();};
+ det.querySelector('.name').onclick=e=>{e.preventDefault();e.stopPropagation();focusName(type,key);};
+ return det;
+}
+const affEls={},distEls={};
+affs.forEach(a=>{const det=affEls[a]=group('aff',a,onAff,a,()=>{});
+ items.filter(i=>i.aff===a).forEach(i=>det.appendChild(i.d));
+ $('groups').appendChild(det);
+});
+dists.forEach(k=>{const det=distEls[k]=group('dist','อ.'+k,onDist,k,showDists);
+ items.filter(i=>i.district===k).forEach(i=>{i.d2=i.d.cloneNode(true);i.d2.onclick=i.d.onclick;det.appendChild(i.d2);});
+ $('dists').appendChild(det);
+});
+const noEls={},noBox=document.createElement('div');noBox.className='nojoin';noBox.innerHTML='<div></div>หมายเหตุ: ไม่เข้าร่วม ไม่มีโรงเรียนในโครงการ';$('dists').appendChild(noBox);
+['รือเสาะ','สุคิริน'].forEach(k=>{const d=noEls[k]=document.createElement('button');d.type='button';d.className='none';d.textContent='อ.'+k;
+ d.onclick=()=>focusName('nodist',k);noBox.firstChild.appendChild(d);});
+sizes.forEach(z=>{const b=document.createElement('button');b.type='button';b.hidden=!items.some(i=>i.size===z);
+ b.onclick=()=>{onSize[z]=!onSize[z];refresh();};$('sum').appendChild(b);
+});
+$('total').textContent=items.length+' โรง · '+dists.length+' อำเภอ · นักเรียน '+items.reduce((n,i)=>n+i.students,0).toLocaleString()+' คน';
+$('q').oninput=e=>{query=e.target.value.trim().toLowerCase();refresh();};
+$('reset').onclick=()=>{focus=null;[onAff,onSize,onDist].forEach(on=>Object.keys(on).forEach(k=>on[k]=true));query='';$('q').value='';map.closePopup();refresh();showDists();};
+const ring=L.circleMarker([0,0],{radius:24,color:'#ffb300',weight:4,fillOpacity:.15,interactive:false});
+// คืน true เมื่อเน้นรายการใหม่ false เมื่อคลิกซ้ำเพื่อเลิกเน้น
+function setFocus(type,key){focus=focus&&focus.type===type&&focus.key===key?null:{type,key};refresh();return !!focus;}
+function focusName(type,key){
+ map.closePopup();
+ if(!setFocus(type,key))return;
+ if(type==='dist'||type==='nodist')map.fitBounds((type==='dist'?distLayers:noLayers)[key].getBounds().pad(.08));
+ else if(type==='aff'){const pts=items.filter(i=>i.aff===key&&shown(i.m)).map(i=>[i.lat,i.lng]);if(pts.length)map.fitBounds(L.latLngBounds(pts).pad(.15),{maxZoom:14});}
+ closeSide();
+}
+function paintFocus(){
+  if(cl._topClusterLevel)cl.refreshClusters();
+ const is=(t,k)=>!!focus&&focus.type===t&&focus.key===k;
+ affs.forEach(a=>affEls[a].querySelector('summary').classList.toggle('focus',is('aff',a)));
+ dists.forEach(k=>distEls[k].querySelector('summary').classList.toggle('focus',is('dist',k)));
+ Object.keys(noEls).forEach(k=>noEls[k].classList.toggle('focus',is('nodist',k)));
+ items.forEach(i=>[i.d,i.d2].forEach(d=>d.classList.toggle('focus',is('school',i))));
+ if(focus&&focus.type==='school'&&shown(focus.key.m))ring.setLatLng([focus.key.lat,focus.key.lng]).addTo(map);else ring.remove();
+}
+// สีเขตอำเภอ: โหมดอำเภอใช้สีหมุดของอำเภอ, โหมดสังกัดเป็นสีแดง เว้นแต่คลิกเลือกสังกัดเดียว
+function paintDistricts(){
+ const f=focus&&focus.type!=='school'?focus:null,aff=f&&f.type==='aff'?f.key:null;
+ const sizeOff=items.some(i=>!onSize[i.size]);
+ const active=!!f||sizeOff||dists.some(k=>!onDist[k])||affs.some(a=>!onAff[a]);
+ const show=(layer,on)=>on?distGroup.addLayer(layer):distGroup.removeLayer(layer);
+ dists.forEach(k=>{
+  const related=f&&f.type==='dist'?k===f.key:f&&f.type==='nodist'?false:onDist[k]&&items.some(i=>i.district===k&&onSize[i.size]&&(aff?i.aff===aff:onAff[i.aff]));
+  const has=!!aff&&related;
+  const col=mode==='dist'?DCOL[k]||'#666':has?COLOR[aff]||'#666':'#b00020';
+  distLayers[k].setStyle({color:col,fillColor:col,opacity:active?1:.95,weight:active?3.5:2.4,fillOpacity:active?.18:.05});
+  const text=mode==='dist'||has?col:'#0d47a1';
+  distLabels[k].setIcon(L.divIcon({className:'dlab',html:'<span style="color:'+text+';border-color:'+text+'">อ.'+esc(k)+' · '+items.filter(i=>i.district===k&&(!active||shown(i.m))).length+' โรง</span>',iconSize:[0,0]}));
+  show(distLayers[k],related);show(distLabels[k],related);
+  distEls[k].querySelector('.sw').innerHTML=pin(mode==='dist'||has?col:'#b00020',16,false,true);
+ });
+ Object.keys(noLayers).forEach(k=>{const picked=!!f&&f.type==='nodist'&&f.key===k;
+  noLayers[k].setStyle(picked?{weight:4.5,fillOpacity:.35}:{weight:2.4,fillOpacity:.18});
+  show(noLayers[k],!active||picked);show(noLabels[k],!active||picked);});
+ provFill.setStyle({fillOpacity:active?0:.04});
+}
+// หมุดใหญ่พิเศษที่ซ้อนกันตอนซูมออก ให้เลื่อนซ้าย-ขวาออกจากกัน (ซูมเข้าแล้วกลับตำแหน่งจริง)
+function spread(){
+ if(!map._loaded)return;
+ const list=items.filter(i=>i.size==='ใหญ่พิเศษ'&&big.hasLayer(i.m)&&i.m._icon).map(i=>({i,p:map.latLngToLayerPoint([i.lat,i.lng])})).sort((a,b)=>a.p.x-b.p.x),dx=new Map(list.map(a=>[a,0]));
+ list.forEach((a,n)=>list.slice(n+1).forEach(b=>{const gap=b.p.x-a.p.x,need=40;if(gap<need&&Math.abs(b.p.y-a.p.y)<50){const d=(need-gap)/2;dx.set(a,dx.get(a)-d);dx.set(b,dx.get(b)+d);}}));
+ list.forEach(a=>a.i.m._icon.firstChild.style.transform=dx.get(a)?'translateX('+dx.get(a)+'px)':'');
+}
+map.on('zoomend',spread);
+function refresh(){
+ const cnt={},per={},ds={};sizes.forEach(z=>cnt[z]=0);affs.forEach(a=>per[a]=[0,0]);dists.forEach(k=>ds[k]={n:0,st:0,size:{}});
+ items.forEach(i=>{
+  const match=!query||i.name.toLowerCase().includes(query),base=onAff[i.aff]&&onSize[i.size]&&match,show=base&&onDist[i.district];
+  per[i.aff][1]++;
+  // ยอดรายอำเภอนับตามตัวกรองอื่น เพื่อให้อำเภอที่ไม่ได้เลือกยังเห็นตัวเลข
+  if(match&&onAff[i.aff]&&onDist[i.district])cnt[i.size]++;
+  const x=ds[i.district];if(base&&x){x.n++;x.st+=i.students;x.size[i.size]=(x.size[i.size]||0)+1;}
+  if(show)per[i.aff][0]++;
+  const vis=show&&(!focus||focus.type==='school'||(focus.type!=='nodist'&&hit(i)));
+  if(vis){if(!shown(i.m))layerOf(i.m).addLayer(i.m);}else if(shown(i.m))layerOf(i.m).removeLayer(i.m);
+  [i.d,i.d2].forEach(d=>{d.style.display=(!onSize[i.size]||!match)?'none':'';d.classList.toggle('off',!show);});
+ });
+ [...$('sum').children].forEach((b,n)=>{const z=sizes[n],w=R[z]?Math.round(R[z]*.55):12;b.innerHTML=pin('#5b6b8c',w,false,!!R[z])+'<b>'+cnt[z]+'</b>'+z;b.setAttribute('aria-pressed',onSize[z]);});
+ affs.forEach(a=>{const e=affEls[a];e.querySelector('input').checked=onAff[a];e.querySelector('.cnt').textContent=per[a][0]+'/'+per[a][1]+' โรง';});
+ dists.forEach(k=>{const e=distEls[k],x=ds[k];e.querySelector('input').checked=onDist[k];e.classList.toggle('off',!onDist[k]);
+  e.querySelector('.cnt').textContent=x.n+' โรง';
+  e.querySelector('small').textContent=x.n?x.st.toLocaleString()+' คน · '+sizes.filter(z=>x.size[z]).map(z=>z+' '+x.size[z]).join(' · '):'ไม่มีโรงเรียนที่เลือกแสดง';
+ });
+ paintFocus();
+ paintDistricts();
+ spread();
+}
+// สีหมุดตามสังกัดหรืออำเภอ
+const legend=document.createElement('div');
+function setMode(v){
+ mode=v;
+ items.forEach(i=>{const col=(v==='dist'?DCOL[i.district]:COLOR[i.aff])||'#666',h=Math.round(i.rad*34/24);
+  i.m.setIcon(L.divIcon({className:'pin',html:pin(col,i.rad,i.bad,i.has),iconSize:[i.rad,h],iconAnchor:[i.rad/2,h],popupAnchor:[0,-h],tooltipAnchor:[i.rad/2,-h/2]}));});
+ affs.forEach(a=>affEls[a].querySelector('.sw').innerHTML=pin(v==='aff'?COLOR[a]||'#666':'#777',16,false,true));
+ const sw=document.getElementById('distSwatch');if(sw)sw.style.borderTopColor=v==='dist'?'#333':'#b00020';
+ const name=v==='dist'?'อำเภอ':'เขต/สังกัด';
+ legend.innerHTML='<h4>'+name+' (สีหมุด)</h4>'+(v==='dist'?dists.map(k=>[k,DCOL[k]||'#666']):Object.entries(COLOR)).map(([k,c])=>'<div><span class="pi">'+pin(c,14,false,true)+'</span>'+k+'</div>').join('');
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===v));
+ refresh();
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 refresh();
-map.fitBounds(provLine.getBounds().pad(.03));
+setMode('aff');
+map.fitBounds(provCase.getBounds().pad(.03));
+spread();
 document.getElementById('tog').onclick=()=>document.getElementById('side').classList.toggle('open');
 const lg=L.control({position:'bottomright'});
 lg.onAdd=()=>{const e=L.DomUtil.create('div','legend');
- e.innerHTML='<h4>ขนาดโรงเรียน (ขนาดหมุด)</h4>'+Object.entries(R).map(([k,v])=>'<div><span class="pi">'+pin('#777',Math.round(v*.7),false,true)+'</span>'+k+'</div>').join('')+'<div><span class="pi">'+pin('#bbb',14,false,false)+'</span>ไม่มีข้อมูล</div><h4>เขต/สังกัด (สีหมุด)</h4>'+Object.entries(COLOR).map(([k,v])=>'<div><span class="pi">'+pin(v,14,false,true)+'</span>'+k+'</div>').join('')+'<div><span class="pi">'+pin('#999',14,true,true)+'</span>พิกัดต้องตรวจ</div><div><span class="pi" style="background:#6fb64a;border-radius:50%;width:16px;height:16px;text-align:center;line-height:16px;color:#fff;font-size:10px">2</span>หมุดอยู่ใกล้กัน รวมเป็นกลุ่ม คลิกเพื่อขยาย</div><div><i style="display:inline-block;width:22px;height:0;border-top:3.5px solid #b00020;vertical-align:middle;margin-right:6px"></i>เส้นเขตจังหวัดนราธิวาส</div><div><i style="display:inline-block;width:22px;height:0;border-top:2.4px dashed #0d47a1;vertical-align:middle;margin-right:6px"></i>เขตอำเภอที่มีโรงเรียนเข้าร่วม</div>';return e;};
+ e.innerHTML='<h4>ขนาดโรงเรียน (ขนาดหมุด)</h4>'+Object.entries(R).map(([k,v])=>'<div><span class="pi">'+pin('#777',Math.round(v*.7),false,true)+'</span>'+k+'</div>').join('')+'<div><span class="pi">'+pin('#bbb',14,false,false)+'</span>ไม่มีข้อมูล</div><div class="colors"></div><div><span class="pi">'+pin('#999',14,true,true)+'</span>พิกัดต้องตรวจ</div><div><span class="pi" style="background:#6fb64a;border-radius:50%;width:16px;height:16px;text-align:center;line-height:16px;color:#fff;font-size:10px">2</span>หมุดอยู่ใกล้กัน รวมเป็นกลุ่ม คลิกเพื่อขยาย (ยกเว้นขนาดใหญ่พิเศษ)</div><div><i style="display:inline-block;width:22px;height:0;border-top:3.5px solid #b00020;vertical-align:middle;margin-right:6px"></i>เส้นเขตจังหวัดนราธิวาส</div><div><i id="distSwatch" style="display:inline-block;width:22px;height:0;border-top:2.4px dashed #b00020;vertical-align:middle;margin-right:6px"></i>เขตอำเภอที่มีโรงเรียนเข้าร่วม</div><div><i style="display:inline-block;width:22px;height:0;border-top:2.4px dashed #666;vertical-align:middle;margin-right:6px"></i>เขตอำเภอที่ไม่เข้าร่วม</div>';e.querySelector('.colors').appendChild(legend);
+ e.insertAdjacentHTML('beforeend','<div class="note">ขนาดหมุด = ขนาดโรงเรียนตามเกณฑ์ ข (BIG DATA เขตพื้นที่ ภาคเรียน 2569-1) · ขอบแดง = พิกัดต้องตรวจ · หมุดเทาขอบประ = ยังไม่มีข้อมูลขนาด</div>');
+ // พับ/เปิดกล่องคำอธิบาย และจำสถานะล่าสุด (มือถือพับไว้ก่อน)
+ const det=document.createElement('details'),sum=document.createElement('summary');sum.textContent='คำอธิบายสัญลักษณ์';
+ det.append(sum,...e.childNodes);e.appendChild(det);
+ let saved=null;try{saved=localStorage.getItem('legendOpen');}catch(x){}
+ det.open=saved===null?window.innerWidth>760:saved==='1';
+ det.ontoggle=()=>{try{localStorage.setItem('legendOpen',det.open?'1':'0');}catch(x){}};
+ L.DomEvent.disableClickPropagation(e);L.DomEvent.disableScrollPropagation(e);
+ return e;};
 lg.addTo(map);
 </script></body></html>
