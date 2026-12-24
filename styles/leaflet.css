@@ -85,6 +85,18 @@
   .yt svg { fill: #d00000; }
   details { @apply mt-2.5 border-0 border-t border-solid border-line pt-2; }
   summary { @apply cursor-pointer text-sm text-ink-tool; }
+  .near {
+    summary { @apply font-semibold text-navy; }
+    button {
+      @apply flex min-h-9 w-full cursor-pointer items-center gap-2 border-0 border-b border-solid border-line bg-transparent px-0 py-1 text-left font-sans text-sm leading-snug text-ink;
+      span:not(.lb) { @apply flex-1; }
+      em { @apply flex-none text-ink-tool not-italic; }
+      &:hover { @apply bg-hover; }
+    }
+    small { @apply mt-1.5 block text-2xs text-ink-tool; }
+  }
+  .from { @apply mb-1.5 block max-w-[calc(100%-20px)] cursor-pointer border-0 bg-transparent p-0 text-left font-sans text-sm font-semibold text-primary underline; }
+  :is(.near button, .from):focus-visible { outline: 3px solid var(--color-highlight); }
   table { @apply mt-1 border-collapse; }
   td { @apply py-0.5 pr-2 pl-0 align-top text-sm; &:first-child { @apply w-[84px] text-ink-tool; } &:last-child { overflow-wrap: anywhere; } }
 }

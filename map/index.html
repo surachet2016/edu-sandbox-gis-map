@@ -105,9 +105,10 @@ function card(c){
  return e;
 }
 // กดดูเพิ่มเติมแล้วการ์ดสูงขึ้น ให้แผนที่เลื่อนตามจนเห็นครบ และพับคืนเมื่อปิดการ์ด
-map.on('popupopen',({popup})=>{const det=popup.getElement().querySelector('.pop details');
- if(det)det.ontoggle=()=>{if(!popup.isOpen())return;const back=det.contains(document.activeElement);popup.update();if(back)det.firstChild.focus({preventScroll:true});};});
-map.on('popupclose',({popup})=>{const det=popup.getElement()&&popup.getElement().querySelector('.pop details');if(det)det.open=false;});
+// "ใกล้โรงเรียน" (.near) กับ "รายละเอียดเพิ่มเติม" เปิดได้ทีละส่วน จอเตี้ยพับ .near ไว้ก่อน
+map.on('popupopen',({popup})=>popup.getElement().querySelectorAll('.pop details').forEach(det=>{
+ det.open=det.className==='near'&&map.getSize().y>=560;
+ det.ontoggle=()=>{if(!popup.isOpen())return;const at=document.activeElement,back=popup.getElement().contains(at);popup.update();if(back)at.focus({preventScroll:true});};}));
 const items=[];
 feats.forEach(f=>{
  const p=f.properties,[lng,lat]=f.geometry.coordinates,col=COLOR[p.affiliation]||'#666',bad=p.coord_status!=='น่าเชื่อถือ',has=!!p.size_class,rad=has?R[p.size_class]:NONE,h=Math.round(rad*34/24);

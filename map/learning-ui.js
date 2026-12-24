@@ -41,7 +41,7 @@
    else{const b=L.geoJSON(ALL[p.district]).getBounds();FX.fit(map,b.pad(.08),{},()=>active&&L.popup(CARD).setLatLng(b.getCenter()).setContent(info).openOn(map));}};
   el('.list').appendChild(d);
   if(m)FX.link(m,[d],()=>layer.hasLayer(m)?layer.getVisibleParent(m):null);
-  return {p,m,d};
+  return {p,m,d,info};
  });
 
  function draw(){
@@ -81,10 +81,37 @@
  el('input[type=search]').oninput=e=>{q=e.target.value.trim().toLowerCase();draw();};
  el('.withsc').onchange=e=>schools(e.target.checked);
  // คืนค่าเริ่มต้นของแท็บนี้: ทุกประเภท ทุกอำเภอ ไม่แสดงโรงเรียน และมุมมองทั้งจังหวัด
- el('.lreset').onclick=()=>{
+ function clear(){
   [onType,onD].forEach(on=>Object.keys(on).forEach(k=>on[k]=true));q='';
   el('input[type=search]').value='';pane.querySelectorAll('.chk input').forEach(c=>c.checked=true);
+ }
+ el('.lreset').onclick=()=>{
+  clear();
   el('.withsc').checked=false;schools(false);map.closePopup();draw();FX.fit(map,HOME);
  };
+
+ // แหล่งเรียนรู้ใกล้โรงเรียน: 3 สถานที่ที่ใกล้ที่สุด กับหน่วยงานที่ใกล้ที่สุด 1 แห่ง (ศูนย์ สกร. มีทุกตำบล ถ้าไม่แยกจะกินที่หมด)
+ const far=m=>m<100?'ไม่ถึง 100 ม.':m<950?Math.round(m/50)*50+' ม.':(m/1000).toFixed(1)+' กม.';
+ items.forEach((i,n)=>{
+  const at=i.m.getLatLng(),by=rows.filter(r=>r.m).map(r=>({r,m:map.distance(at,r.m.getLatLng())})).sort((a,b)=>a.m-b.m),org=x=>x.r.p.type==='agency';
+  const near=[...by.filter(x=>!org(x)).slice(0,3),...by.filter(org).slice(0,1)].sort((a,b)=>a.m-b.m);
+  const card=i.m.getPopup().getContent(),more=card.querySelector('details'),box=document.createElement('details');
+  box.className='near';box.name=more.name='card'+n;box.innerHTML='<summary>แหล่งเรียนรู้ใกล้โรงเรียน</summary>';
+  near.forEach(({r,m})=>{const b=document.createElement('button'),rough=r.p.coord==='approx'||i.bad;b.type='button';
+   b.innerHTML=badge(r.p.type)+'<span>'+esc(r.p.name.replace('ศูนย์ส่งเสริมการเรียนรู้ สกร.','ศูนย์ สกร.'))+'</span><em>'+(rough?'ราว ':'')+far(m)+'</em>';b.onclick=()=>go(r,i);box.appendChild(b);});
+  box.insertAdjacentHTML('beforeend','<small>วัดเป็นเส้นตรง ระยะตามถนนจะไกลกว่านี้</small>');
+  more.before(box);
+ });
+ // เปิดแหล่งเรียนรู้จากการ์ดโรงเรียน โดยยังเห็นหมุดโรงเรียน และมีปุ่มกลับ
+ function go(r,i){
+  const sc=el('.withsc'),was=sc.checked;sc.checked=true;
+  if(active)schools(true);else show(true);
+  if(r.d.hidden){clear();draw();}
+  const back=document.createElement('button');back.type='button';back.className='from';back.textContent='‹ กลับไป '+i.m.options.title;
+  back.onclick=()=>{sc.checked=was;show(false);FX.visit(map,cl.hasLayer(i.m)?cl:null,i.m,15);};
+  r.info.querySelectorAll('.from').forEach(b=>b.remove());r.info.prepend(back);
+  r.m.off('popupclose',r.end);r.end=()=>setTimeout(()=>back.remove()); // ลบทันทีไม่ได้: Leaflet จะนับเป็นการคลิกแผนที่แล้วปิดการ์ดใหม่
+  r.d.onclick();r.m.on('popupclose',r.end);
+ }
  if(location.hash==='#learning')show(true); // ลิงก์จากหน้าแรก
 })();
