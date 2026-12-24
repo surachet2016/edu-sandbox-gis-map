@@ -29,17 +29,16 @@
  const rows=LEARN.map((p,n)=>{
   const tname=LEARN_TYPES[p.type][0],out=NOJOIN.includes(p.district),has=p.lat!=null,no=n+1;
   const note=out?' · พื้นที่ไม่เข้าร่วมโครงการ':'',pos=!has?'ยังไม่มีพิกัด':p.coord==='approx'?'พิกัดโดยประมาณ':'';
-  const html='<div class="pop"><b>'+esc(p.name)+'</b><table><tr><td>ประเภท</td><td>'+esc(tname)+'</td></tr><tr><td>อำเภอ</td><td>'+esc(p.district)+(out?' <span class="warn">(ไม่เข้าร่วมโครงการ)</span>':'')+'</td></tr><tr><td>รายละเอียด</td><td>'+esc(p.desc)+'</td></tr>'+
-   (has?'<tr><td>พิกัด</td><td>'+p.lat.toFixed(5)+', '+p.lng.toFixed(5)+(pos?' ('+pos+')':'')+'</td></tr>':'')+
-   '<tr><td>อ้างอิง</td><td><a href="'+esc(p.src)+'" target="_blank" rel="noopener">เปิดแหล่งข้อมูล</a></td></tr>'+
-   (p.video?'<tr><td>วิดีโอ</td><td><a href="https://www.youtube.com/watch?v='+esc(p.video[0])+'" target="_blank" rel="noopener">ดูบน YouTube</a> (ช่อง '+esc(p.video[1])+')</td></tr>':'')+'</table></div>';
-  const m=has?L.marker([p.lat,p.lng],{title:p.name,zIndexOffset:1000,icon:L.divIcon({className:'lpin',html:badge(p.type,p.coord==='approx'?'approx':''),iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-13]})}).bindPopup(html,{maxWidth:340}):null;
+  const info=card({cls:'t-'+p.type,mark:badge(p.type),kind:tname+' · อ.'+p.district,title:p.name,desc:p.desc,chips:[out?'พื้นที่ไม่เข้าร่วมโครงการ':''],
+   warn:!has?'ยังไม่มีพิกัด แสดงไว้กลางอำเภอ':pos?'พิกัดโดยประมาณ ตรวจสถานที่ก่อนเดินทาง':'',at:has?[p.lat,p.lng]:null,video:p.video&&p.video[0],src:p.src,
+   more:[['ลำดับ',no],['พิกัด',has?p.lat.toFixed(5)+', '+p.lng.toFixed(5)+(pos?' ('+pos+')':''):''],['อ้างอิง',p.src],['วิดีโอจากช่อง',p.video?p.video[1]:'']]});
+  const m=has?L.marker([p.lat,p.lng],{title:p.name,zIndexOffset:1000,icon:L.divIcon({className:'lpin',html:badge(p.type,p.coord==='approx'?'approx':''),iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-13]})}).bindPopup(info,CARD):null;
   const d=document.createElement('div');d.className='item';
   d.innerHTML=badge(p.type)+'<span>'+no+'. '+esc(p.name)+'<small>'+esc(tname)+' · อ.'+esc(p.district)+note+(pos?' · <span class="warn">'+pos+'</span>':'')+'</small></span>';
   // รายการไม่มีพิกัด: ซูมไปอำเภอและเปิดรายละเอียดกลางอำเภอ
   d.onclick=()=>{closeSide();
    if(m)FX.visit(map,layer,m,14);
-   else{const b=L.geoJSON(ALL[p.district]).getBounds();FX.fit(map,b.pad(.08),{},()=>active&&L.popup().setLatLng(b.getCenter()).setContent(html).openOn(map));}};
+   else{const b=L.geoJSON(ALL[p.district]).getBounds();FX.fit(map,b.pad(.08),{},()=>active&&L.popup(CARD).setLatLng(b.getCenter()).setContent(info).openOn(map));}};
   el('.list').appendChild(d);
   if(m)FX.link(m,[d],()=>layer.hasLayer(m)?layer.getVisibleParent(m):null);
   return {p,m,d};

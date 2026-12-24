@@ -33,10 +33,13 @@ const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Worl
 // เครื่องที่ตั้งให้ลดการเคลื่อนไหว: ปิดแอนิเมชันซูมและแตกกลุ่มหมุดของ Leaflet ด้วย
 const MOVE=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const map=L.map('map',{layers:[osm],zoomAnimation:MOVE,fadeAnimation:MOVE,markerZoomAnimation:MOVE});
+if(!MOVE){const pan=map.panBy;map.panBy=(by,o)=>pan.call(map,by,{...o,animate:false});} // รวมถึงการเลื่อนแผนที่ให้เห็นการ์ดครบ
 // จุดต่อของลูกเล่นใน effects.js ถ้าไฟล์นั้นไม่มี ทำไม่สำเร็จ หรือคืน false จะใช้แบบธรรมดาด้านล่าง
 const PLAIN={
  fit(map,b,o,then){map.fitBounds(b,o);if(then)then();},
- visit(map,group,m,zoom){const go=()=>{map.setView(m.getLatLng(),Math.max(map.getZoom(),zoom));m.openPopup();};if(group)group.zoomToShowLayer(m,go);else go();},
+ visit(map,group,m,zoom){const go=()=>{map.setView(m.getLatLng(),Math.max(map.getZoom(),zoom));m.openPopup();};if(!group)return go();group.zoomToShowLayer(m,go);
+  // ไม่มีแอนิเมชัน: หมุดที่ซ้อนกันแตกกลุ่มก่อนซูมเสร็จแล้วถูกรวมกลับ การ์ดจึงปิด ต้องสั่งซ้ำอีกครั้ง
+  if(!MOVE&&!m.isPopupOpen())group.zoomToShowLayer(m,go);},
  text(el,str){el.textContent=str;},drop(){},link(){},area(){}
 },FX={};
 Object.keys(PLAIN).forEach(k=>FX[k]=(...a)=>{try{if(window.MapEffects&&MapEffects[k](...a)!==false)return;}catch(e){console.error(e);}PLAIN[k](...a);});
@@ -72,20 +75,35 @@ let focus=null;
 const big=L.layerGroup().addTo(map),shown=m=>big.hasLayer(m)||cl.hasLayer(m);
 const hit=i=>!focus||(focus.type==='school'?i===focus.key:focus.type==='aff'?i.aff===focus.key:focus.type==='size'?i.size===focus.key:i.district===focus.key);
 const feats=DATA.features.slice().sort((a,b)=>(b.properties.students??-1)-(a.properties.students??-1));
+// การ์ดรายละเอียด ใช้ร่วมกันทั้งโรงเรียนและแหล่งเรียนรู้ (learning-ui.js) ช่องที่ว่างจะไม่แสดง
+const CARD={minWidth:250,maxWidth:Math.min(300,innerWidth-62),autoPanPaddingTopLeft:[50,62],autoPanPaddingBottomRight:[10,12]}; // เว้นที่ให้ปุ่มมุมบนของแผนที่
+const ICON={go:'M21 3 3 10.5l7.5 3L13.5 21z',play:'M8 5v14l11-7z',link:'M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14zM5 5h5v2H7v10h10v-3h2v5H5z'};
+const btn=(cls,href,icon,label)=>'<a class="btn '+cls+'" href="'+esc(href)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ICON[icon]+'"/></svg>'+label+'</a>';
+function card(c){
+ const e=document.createElement('div'),acts=[];e.className='pop '+(c.cls||'');if(c.color)e.style.setProperty('--c',c.color);
+ if(c.at)acts.push(btn('go','https://www.google.com/maps/dir/?api=1&destination='+c.at.join(','),'go','นำทาง'));
+ if(c.video)acts.push(btn('yt','https://www.youtube.com/watch?v='+c.video,'play','ดู YouTube'));
+ if(c.src&&acts.length<2)acts.push(btn('',c.src,'link','แหล่งข้อมูล'));
+ const chips=(c.chips||[]).filter(Boolean),more=c.more.filter(r=>r[1]!==''&&r[1]!=null);
+ e.innerHTML='<div class="kind">'+c.mark+'<span>'+esc(c.kind)+'</span></div><b class="title">'+esc(c.title)+'</b>'+(c.stat?'<div class="stat">'+c.stat+'</div>':'')+(c.desc?'<p>'+esc(c.desc)+'</p>':'')+
+  (chips.length?'<div class="chips">'+chips.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':'')+(c.warn?'<div class="warn">'+esc(c.warn)+'</div>':'')+(acts.length?'<div class="acts">'+acts.join('')+'</div>':'')+
+  '<details><summary>รายละเอียดเพิ่มเติม</summary><table>'+more.map(([k,v])=>'<tr><td>'+k+'</td><td>'+(k==='อ้างอิง'?'<a href="'+esc(v)+'" target="_blank" rel="noopener">เปิดแหล่งข้อมูล</a>':esc(v))+'</td></tr>').join('')+'</table></details>';
+ return e;
+}
+// กดดูเพิ่มเติมแล้วการ์ดสูงขึ้น ให้แผนที่เลื่อนตามจนเห็นครบ และพับคืนเมื่อปิดการ์ด
+map.on('popupopen',({popup})=>{const det=popup.getElement().querySelector('.pop details');
+ if(det)det.ontoggle=()=>{if(!popup.isOpen())return;const back=det.contains(document.activeElement);popup.update();if(back)det.firstChild.focus({preventScroll:true});};});
+map.on('popupclose',({popup})=>{const det=popup.getElement()&&popup.getElement().querySelector('.pop details');if(det)det.open=false;});
 const items=[];
 feats.forEach(f=>{
  const p=f.properties,[lng,lat]=f.geometry.coordinates,col=COLOR[p.affiliation]||'#666',bad=p.coord_status!=='น่าเชื่อถือ',has=!!p.size_class,rad=has?R[p.size_class]:NONE,h=Math.round(rad*34/24);
  const m=L.marker([lat,lng],{icon:L.divIcon({className:'pin',html:pin(col,rad,bad,has),iconSize:[rad,h],iconAnchor:[rad/2,h],popupAnchor:[0,-h],tooltipAnchor:[rad/2,-h/2]}),title:p.school});
  m.bindTooltip(p.no+'. '+p.school+(has?' · '+p.size_class+' ('+p.students.toLocaleString()+')':' · ไม่มีข้อมูลขนาด'));
- m.bindPopup('<div class="pop"><b>'+p.no+'. '+esc(p.school)+'</b><table>'+
-  '<tr><td>รหัส</td><td>'+esc(p.school_code)+'</td></tr>'+
-  '<tr><td>ประเภท</td><td>'+esc(p.school_type)+' · '+esc(p.program)+(p.level_open?' · '+esc(p.level_open):'')+'</td></tr>'+
-  '<tr><td>สังกัด</td><td>'+esc(p.affiliation)+'</td></tr>'+
-  '<tr><td>อำเภอ</td><td>'+esc(p.district)+'</td></tr>'+
-  '<tr><td>ขนาด (เกณฑ์ ข)</td><td>'+(has?'<b>'+esc(p.size_class)+'</b> · '+p.students.toLocaleString()+' คน'+(p.classrooms?' · '+p.classrooms+' ห้อง':''):'ยังไม่มีข้อมูล')+'</td></tr>'+
-  (has?'<tr><td>แหล่งจำนวนนักเรียน</td><td>'+esc(p.students_source)+'</td></tr>':'')+
-  '<tr><td>พิกัด</td><td>'+lat.toFixed(5)+', '+lng.toFixed(5)+' ('+esc(p.coord_status)+')</td></tr>'+
-  (p.note?'<tr><td>หมายเหตุ</td><td>'+esc(p.note)+'</td></tr>':'')+'</table></div>',{maxWidth:380});
+ m.bindPopup(card({color:col,mark:pin(col,14,false,true),kind:p.affiliation+' · อ.'+p.district,title:p.school,
+  stat:has?'<strong>'+p.students.toLocaleString()+'</strong> นักเรียน':'',
+  chips:[has?'ขนาด'+p.size_class:'ยังไม่มีข้อมูลขนาด',p.program,p.level_open,p.classrooms?p.classrooms+' ห้อง':''],
+  warn:bad?'พิกัดต้องตรวจ ตำแหน่งอาจคลาดเคลื่อน':'',at:[lat,lng],
+  more:[['ลำดับ',p.no],['รหัส',p.school_code],['ประเภท',p.school_type],['ที่มาจำนวนนักเรียน',has?p.students_source:''],['พิกัด',lat.toFixed(5)+', '+lng.toFixed(5)+' ('+p.coord_status+')'],['หมายเหตุ',p.note]]}),CARD);
  const d=document.createElement('div');d.className='item';
  d.innerHTML='<span>'+p.no+'. '+esc(p.school)+'<small>'+(has?esc(p.size_class)+' · '+p.students.toLocaleString()+' คน':'ไม่มีข้อมูลขนาด')+' · อ.'+esc(p.district)+(bad?' · <span class="warn">ต้องตรวจพิกัด</span>':'')+'</small></span>';
  d.onclick=()=>{const i=m.item;if(!shown(m))return;if(!setFocus('school',i)){map.closePopup();return;}FX.visit(map,cl.hasLayer(m)?cl:null,m,15);document.getElementById('side').classList.remove('open');};

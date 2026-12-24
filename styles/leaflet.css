@@ -61,11 +61,38 @@
 .dlab span.out { --c: var(--color-ink-gray); border-color: rgb(119 119 119 / .5); }
 
 /* กล่องรายละเอียด */
+.leaflet-popup .leaflet-popup-content-wrapper { @apply overflow-hidden rounded-xl p-0; }
+.leaflet-popup .leaflet-popup-content { @apply m-0; }
 .pop {
-  b { @apply text-base; }
+  --c: var(--color-primary); /* สีตามสังกัด หรือประเภท */
+  @apply px-4 pt-3 pb-3 font-sans text-md leading-normal text-ink;
+  border-top: 5px solid var(--c);
+  .kind { @apply flex items-center gap-1.5 pr-5 text-sm text-ink-tool; svg { @apply flex-none; } }
+  .title { @apply mt-1 block text-lg leading-snug text-navy; }
+  .stat { @apply mt-1 text-sm text-ink-tool; strong { @apply text-2xl leading-tight text-navy; } }
+  p { @apply mx-0 mt-1.5 mb-0; }
+  .chips { @apply mt-2 flex flex-wrap gap-1.5; span { @apply rounded-xl bg-chip px-2 py-0.5 text-sm text-ink-strong; } }
+  .warn { @apply mt-2 text-sm; }
+  .acts { @apply mt-3 flex gap-2; }
+  .btn {
+    @apply flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-md border border-solid border-primary bg-white px-2 text-md font-semibold whitespace-nowrap text-primary no-underline;
+    svg { @apply size-4 flex-none; fill: currentColor; }
+    &:hover { @apply bg-hover; }
+    &:focus-visible { outline: 3px solid var(--color-highlight); }
+  }
+  .go { @apply bg-primary text-white; &:hover { @apply bg-navy; } }
+  .yt svg { fill: #d00000; }
+  details { @apply mt-2.5 border-0 border-t border-solid border-line pt-2; }
+  summary { @apply cursor-pointer text-sm text-ink-tool; }
   table { @apply mt-1 border-collapse; }
-  td { @apply py-px pr-1.5 pl-0 align-top text-sm; }
+  td { @apply py-0.5 pr-2 pl-0 align-top text-sm; &:first-child { @apply w-[84px] text-ink-tool; } &:last-child { overflow-wrap: anywhere; } }
 }
+.t-nature { --c: var(--color-type-nature); }
+.t-culture { --c: var(--color-type-culture); }
+.t-career { --c: var(--color-type-career); }
+.t-wisdom { --c: var(--color-type-wisdom); }
+.t-museum { --c: var(--color-type-museum); }
+.t-agency { --c: var(--color-type-agency); }
 .warn { @apply text-warn; }
 
 /* คำอธิบายสัญลักษณ์ */
