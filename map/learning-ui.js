@@ -12,7 +12,7 @@
   '<details class="card"><summary><h2>อำเภอ</h2></summary><div class="ds"></div></details>'+
   '<section class="card"><h2>รายการ <small class="n"></small></h2><div class="list"></div></section>'+
   '<section class="card"><small>รวบรวมจากอินเทอร์เน็ต ยังไม่ได้ตรวจภาคสนาม · หมุดขอบประ = พิกัดโดยประมาณ</small></section>';
- const el=s=>pane.querySelector(s),layer=L.markerClusterGroup({maxClusterRadius:30,animate:MOVE,showCoverageOnHover:false,iconCreateFunction:c=>L.divIcon({className:'lcl',html:'<span>'+c.getChildCount()+'</span>',iconSize:[34,34]})}),areas=L.layerGroup();
+ const el=s=>pane.querySelector(s),layer=L.markerClusterGroup({maxClusterRadius:30,animate:MOVE,showCoverageOnHover:false,iconCreateFunction:c=>L.divIcon({className:'lcl',html:'<span>'+c.getChildCount()+'</span>',iconSize:[30,30]})}),areas=L.layerGroup();
 
  // สัญลักษณ์ประเภท ใช้ชุดเดียวกันทั้งหมุด ตัวกรอง และรายการ สีอยู่ที่ class lb-<ประเภท> ใน styles/
  const badge=(t,cls='')=>'<span class="lb lb-'+t+' '+cls+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+LEARN_TYPES[t][1]+'"/></svg></span>';

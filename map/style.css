@@ -604,7 +604,22 @@
 .leaflet-marker-icon.marker-cluster {
   background-color: rgb(181 226 140 / .35);
   div {
+    margin: var(--spacing);
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
     background-color: rgb(110 204 57 / .45);
+  }
+  span {
+    --tw-leading: 22px;
+    line-height: 22px;
+  }
+}
+@media (pointer: coarse) {
+  .pin::before, .marker-cluster::before, .lcl::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--spacing) * -1.5);
   }
 }
 .marker-cluster.dim {
@@ -629,8 +644,8 @@
 }
 .lcl span {
   display: flex;
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   align-items: center;
   justify-content: center;
   border-radius: 50%;

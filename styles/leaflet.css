@@ -15,7 +15,12 @@
 }
 .leaflet-marker-icon.marker-cluster {
   background-color: rgb(181 226 140 / .35);
-  div { background-color: rgb(110 204 57 / .45); }
+  div { @apply m-1 size-[22px] text-[11px]; background-color: rgb(110 204 57 / .45); }
+  span { @apply leading-[22px]; }
+}
+/* จอสัมผัส: ขยายพื้นที่แตะรอบหมุดโดยไม่เปลี่ยนขนาดที่เห็น */
+@media (pointer: coarse) {
+  .pin::before, .marker-cluster::before, .lcl::before { content: ""; @apply absolute -inset-1.5; }
 }
 .marker-cluster.dim { @apply opacity-30; }
 .marker-cluster.hot { box-shadow: 0 0 0 3px var(--color-highlight); }
@@ -30,7 +35,7 @@
   outline: 2px dashed var(--color-ink);
 }
 .lcl span {
-  @apply flex size-[30px] items-center justify-center rounded-[50%] border-2 border-solid border-border-area-alt text-sm font-bold text-ink shadow-float;
+  @apply flex size-[26px] items-center justify-center rounded-[50%] border-2 border-solid border-border-area-alt text-sm font-bold text-ink shadow-float;
   background: rgb(255 255 255 / .95);
 }
 
