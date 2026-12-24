@@ -1,0 +1,74 @@
+/* ทุกอย่างที่อยู่บนแผนที่ (ไฟล์นี้อยู่นอก layer ดูเหตุผลใน map.css) */
+
+/* บนจอแคบเลื่อนปุ่มซูมลงให้พ้นปุ่ม #tog */
+.leaflet-top.leaflet-left { @apply max-desk:top-12; }
+
+/* หมุดโรงเรียน สีมาจาก JavaScript ผ่าน --c */
+.pin {
+  background: none;
+  @apply border-0;
+  svg { @apply block; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .2)); }
+  path { fill-opacity: .6; stroke: var(--c); }
+  path.bad { @apply stroke-coord-bad; }
+  circle { fill-opacity: .85; }
+  &:hover path, &.open path { fill-opacity: 1; }
+}
+.leaflet-marker-icon.marker-cluster {
+  background-color: rgb(181 226 140 / .35);
+  div { background-color: rgb(110 204 57 / .45); }
+}
+.marker-cluster.dim { @apply opacity-30; }
+.marker-cluster.hot { box-shadow: 0 0 0 3px var(--color-highlight); }
+
+/* หมุดและกลุ่มหมุดแหล่งเรียนรู้ */
+.lpin .lb {
+  @apply size-[22px] border-2 border-solid border-white;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .6), 0 1px 4px rgb(0 0 0 / .4);
+}
+.lpin .lb.approx {
+  box-shadow: 0 0 0 2px var(--color-white), 0 0 0 3px rgb(0 0 0 / .5);
+  outline: 2px dashed var(--color-ink);
+}
+.lcl span {
+  @apply flex size-[30px] items-center justify-center rounded-[50%] border-2 border-solid border-border-area-alt text-sm font-bold text-ink shadow-float;
+  background: rgb(255 255 255 / .95);
+}
+
+/* ป้ายชื่ออำเภอ สีเฉพาะอำเภอมาจาก JavaScript ผ่าน --c */
+.dlab span {
+  --c: var(--color-label);
+  @apply inline-block rounded-tab border border-solid px-1.5 py-px text-xs font-semibold whitespace-nowrap;
+  color: var(--c);
+  border-color: color-mix(in srgb, var(--c) 50%, transparent);
+  background: rgb(255 255 255 / .5);
+  text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff;
+  transform: translate(-50%, -50%);
+}
+.dlab span.out { --c: var(--color-ink-gray); border-color: rgb(119 119 119 / .5); }
+
+/* กล่องรายละเอียด */
+.pop {
+  b { @apply text-base; }
+  table { @apply mt-1 border-collapse; }
+  td { @apply py-px pr-1.5 pl-0 align-top text-sm; }
+}
+.warn { @apply text-warn; }
+
+/* คำอธิบายสัญลักษณ์ */
+.legend {
+  @apply max-h-[70vh] max-w-[220px] overflow-auto rounded-sm bg-white px-2.5 py-2 text-sm leading-[1.7] shadow-legend;
+  h4 { @apply mx-0 mt-1 mb-0.5 text-sm leading-[1.7]; }
+  summary {
+    @apply cursor-pointer list-none font-bold whitespace-nowrap;
+    &::-webkit-details-marker { @apply hidden; }
+    &::after { content: " ▲"; @apply text-[10px] text-ink-note; }
+  }
+  details[open] > summary::after { content: " ▼"; }
+  .pi { @apply mr-1.5 inline-block align-middle leading-[0]; }
+  .pi-cluster { @apply size-4 rounded-[50%] text-center text-[10px] leading-4 text-white; background: #6fb64a; }
+  .ln { @apply mr-1.5 inline-block h-0 w-[22px] border-0 border-t-[2.4px] border-dashed border-border-area align-middle; }
+  .ln-prov { @apply border-t-[3.5px] border-solid; }
+  .ln-out { @apply border-ink-note; }
+  .ln.alt { @apply border-border-area-alt; }
+  .note { @apply mt-1 max-w-[210px] text-2xs leading-[1.45] text-ink-note; }
+}

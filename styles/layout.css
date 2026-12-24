@@ -1,0 +1,41 @@
+/* โครงหน้า: หัวเว็บ แถบซ้าย แผนที่ */
+html, body { @apply m-0 h-full font-sans text-base; }
+body { @apply flex flex-col; }
+#app { @apply relative flex min-h-0 flex-1; }
+#map { @apply flex-1; }
+
+.hero {
+  @apply flex-none px-4 py-3 text-center text-white max-desk:px-2.5 max-desk:py-2;
+  background: linear-gradient(135deg, var(--color-navy), var(--color-primary));
+  h1 { @apply m-0 text-2xl leading-[1.35] max-desk:text-lg max-desk:leading-[1.35]; }
+  .subtitle { @apply mx-0 mt-0.5 mb-0 text-lg max-desk:text-sm; }
+  #total { @apply mx-0 mt-1 mb-0 text-sm opacity-85; }
+}
+
+/* แถบซ้าย: บนจอแคบเป็นลิ้นชัก เปิดด้วยปุ่ม #tog */
+#side {
+  @apply w-[340px] flex-none overflow-auto border-0 border-r border-solid border-line-side bg-side;
+  @variant max-desk {
+    @apply absolute z-[1100] h-full w-[85%] max-w-[340px];
+    transform: translateX(-100%);
+    transition: transform .2s;
+    &.open { @apply shadow-drawer; transform: none; }
+  }
+}
+#tog {
+  @apply hidden;
+  @variant max-desk {
+    @apply absolute top-2.5 left-2.5 z-[1200] block rounded-md border-0 bg-white px-3 py-2 shadow-float;
+    font: inherit;
+  }
+}
+
+/* แท็บ โรงเรียน | แหล่งเรียนรู้ (เว้นที่ด้านบนให้ปุ่ม #tog บนจอแคบ) */
+.tabs {
+  @apply sticky top-0 z-2 flex gap-1 bg-side px-3 pt-2 pb-0 max-desk:pt-[52px];
+  button {
+    font: inherit;
+    @apply flex-1 cursor-pointer rounded-tab border border-solid border-primary bg-white p-[7px] font-bold text-primary;
+    &[aria-pressed="true"] { @apply bg-primary text-white; }
+  }
+}

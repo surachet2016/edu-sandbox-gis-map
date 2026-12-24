@@ -1,0 +1,82 @@
+/* ค่ากลางของทั้งหน้า: แก้สี ระยะ ขนาดตัวอักษร ที่นี่ที่เดียว */
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --breakpoint-*: initial;
+
+  /* px ไม่ใช่ rem เพราะ html ตั้งขนาดตัวอักษรไว้ 14px */
+  --spacing: 4px;
+  --breakpoint-desk: 761px;
+  --font-sans: system-ui, "Noto Sans Thai", sans-serif;
+
+  /* สีหลัก */
+  --color-white: #fff;
+  --color-navy: #0f2a5c;
+  --color-primary: #1d4e9e;
+  --color-label: #0d47a1;
+  --color-highlight: #ffb300;
+  --color-highlight-soft: #fff6d6;
+  --color-warn: #b3261e;
+
+  /* พื้นและเส้น */
+  --color-side: #eef1f6;
+  --color-hover: #f4f7fc;
+  --color-chip: #e8edf7;
+  --color-muted-bg: #f6f7f9;
+  --color-track: #dde3ee;
+  --color-line: #edf0f5;
+  --color-line-soft: #f2f4f8;
+  --color-line-side: #ddd;
+  --color-line-input: #d5dbe5;
+  --color-line-dash: #aab2c0;
+
+  /* ตัวอักษร */
+  --color-ink: #222;
+  --color-ink-strong: #33405c;
+  --color-ink-tab: #44506a;
+  --color-ink-tool: #55607a;
+  --color-ink-soft: #6b768c;
+  --color-ink-icon: #7a869a;
+  --color-ink-faint: #8a94a8;
+  --color-ink-gray: #555;
+  --color-ink-note: #666;
+
+  /* เส้นเขตบนแผนที่ (ค่าเดียวกับที่ Leaflet ใช้ใน index.html และ learning-ui.js) */
+  --color-border-area: #b00020;
+  --color-border-area-alt: #333;
+  --color-coord-bad: #d00000;
+
+  /* ประเภทแหล่งเรียนรู้: ชื่อท้ายตรงกับ key ใน learning.js
+     ตรวจทุกคู่แล้วทั้งสายตาปกติและตาบอดสี ถ้าเปลี่ยนสีให้ตรวจใหม่ทั้งชุด */
+  --color-type-nature: #00a060;
+  --color-type-culture: #8000e0;
+  --color-type-career: #e06000;
+  --color-type-wisdom: #a00040;
+  --color-type-museum: #0060a0;
+  --color-type-agency: #00a0f8;
+  --color-type-agency-ink: #10233f;
+
+  --text-2xs: 11px;
+  --text-xs: 11.5px;
+  --text-sm: 12px;
+  --text-item: 12.5px;
+  --text-md: 13px;
+  --text-base: 14px;
+  --text-lg: 15px;
+  --text-xl: 18px;
+  --text-2xl: 22px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-tab: 9px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+
+  --shadow-card: 0 1px 3px rgb(15 42 92 / .12);
+  --shadow-seg: 0 1px 3px rgb(15 42 92 / .2);
+  --shadow-float: 0 1px 4px rgb(0 0 0 / .4);
+  --shadow-legend: 0 1px 4px rgb(0 0 0 / .3);
+  --shadow-drawer: 2px 0 8px rgb(0 0 0 / .3);
+  --shadow-ring: 0 0 0 3px rgb(29 78 158 / .15);
+}

@@ -1,0 +1,5 @@
+# เว็บเป็น static: ไม่ให้ Vercel เห็นไฟล์เครื่องมือ จะได้ไม่ติดตั้งหรือ build เอง
+package.json
+package-lock.json
+node_modules
+styles
