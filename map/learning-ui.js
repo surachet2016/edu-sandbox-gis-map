@@ -57,7 +57,7 @@
    FX.text(distN[k],''+n);
    if(!onD[k])return;
    const g=L.geoJSON(geo,{style:{className:'area area-info',color:col,weight:2.4,dashArray:'7 5',fillColor:col,fillOpacity:out?.18:.05}}).addTo(areas);
-   const label=L.marker(g.getBounds().getCenter(),{interactive:false,icon:L.divIcon({className:'dlab',iconSize:[0,0],html:'<span'+(out?' class="out"':'')+'>อ.'+esc(k)+' · '+n+' แห่ง'+(out?' · ไม่เข้าร่วม':'')+'</span>'})}).addTo(areas);
+   const label=L.marker(g.getBounds().getCenter(),{interactive:false,icon:distIcon(k,n+' แห่ง'+(out?' · ไม่เข้าร่วม':''),out?' class="out"':'')}).addTo(areas);
    g.on('mouseover mouseout',e=>FX.area(label,e.type==='mouseover'));
   });
  }
@@ -85,6 +85,6 @@
  el('.lreset').onclick=()=>{
   [onType,onD].forEach(on=>Object.keys(on).forEach(k=>on[k]=true));q='';
   el('input[type=search]').value='';pane.querySelectorAll('.chk input').forEach(c=>c.checked=true);
-  el('.withsc').checked=false;schools(false);map.closePopup();draw();FX.fit(map,provCase.getBounds().pad(.03));
+  el('.withsc').checked=false;schools(false);map.closePopup();draw();FX.fit(map,HOME);
  };
 })();

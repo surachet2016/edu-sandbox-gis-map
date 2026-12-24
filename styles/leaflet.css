@@ -39,6 +39,9 @@
   background: rgb(255 255 255 / .95);
 }
 
+/* แผนที่ถนน: ลดความสดของสี ให้หมุดและเส้นเขตเด่นกว่าพื้นหลัง */
+.soft { filter: saturate(.5) brightness(1.1) contrast(.88); }
+
 /* ป้ายชื่ออำเภอ สีเฉพาะอำเภอมาจาก JavaScript ผ่าน --c */
 .dlab span {
   --c: var(--color-label);
@@ -48,6 +51,12 @@
   background: rgb(255 255 255 / .5);
   text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff;
   transform: translate(-50%, -50%);
+}
+.dlab :is(i, em) { @apply not-italic; }
+.far .dlab:not(.hl) i { @apply hidden; }
+@media (width <= 760px) {
+  .far .dlab:not(.hl) span { @apply px-1 py-0 text-[10.5px] leading-[14px]; }
+  .far .dlab:not(.hl) em { @apply hidden; }
 }
 .dlab span.out { --c: var(--color-ink-gray); border-color: rgb(119 119 119 / .5); }
 

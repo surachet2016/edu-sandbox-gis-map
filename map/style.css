@@ -662,6 +662,9 @@
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   background: rgb(255 255 255 / .95);
 }
+.soft {
+  filter: saturate(.5) brightness(1.1) contrast(.88);
+}
 .dlab span {
   --c: var(--color-label);
   display: inline-block;
@@ -684,6 +687,24 @@
   background: rgb(255 255 255 / .5);
   text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff;
   transform: translate(-50%, -50%);
+}
+.dlab :is(i, em) {
+  font-style: normal;
+}
+.far .dlab:not(.hl) i {
+  display: none;
+}
+@media (width <= 760px) {
+  .far .dlab:not(.hl) span {
+    padding-inline: var(--spacing);
+    padding-block: 0px;
+    font-size: 10.5px;
+    --tw-leading: 14px;
+    line-height: 14px;
+  }
+  .far .dlab:not(.hl) em {
+    display: none;
+  }
 }
 .dlab span.out {
   --c: var(--color-ink-gray);
