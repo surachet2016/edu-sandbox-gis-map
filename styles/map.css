@@ -1,0 +1,11 @@
+/*! สร้างจาก styles/map.css ด้วย `npm run css` ห้ามแก้ไฟล์ map/style.css โดยตรง */
+/* ไม่ใช้ Preflight (ค่ารีเซ็ตของ Tailwind) เพราะจะเปลี่ยนหัวข้อ ปุ่ม และภาพแผนที่ของ Leaflet
+   source(none): ใช้ Tailwind ผ่าน @apply ในโฟลเดอร์นี้เท่านั้น ไม่สแกน class ใน HTML/JS */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./theme.css";
+@import "./layout.css" layer(components);
+@import "./components.css" layer(components);
+/* อยู่นอก layer โดยตั้งใจ: CSS ของ Leaflet ไม่มี layer จึงชนะทุกกฎที่อยู่ใน layer */
+@import "./leaflet.css";

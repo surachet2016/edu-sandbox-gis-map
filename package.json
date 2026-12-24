@@ -1,0 +1,12 @@
+{
+  "name": "edu-sandbox-gis-map",
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -i styles/map.css -o map/style.css",
+    "css:watch": "tailwindcss -i styles/map.css -o map/style.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}
