@@ -1,6 +1,7 @@
 // แหล่งเรียนรู้ จ.นราธิวาส: รวบรวมจากอินเทอร์เน็ต 24 ธ.ค. 2569 ยังไม่ได้ตรวจภาคสนาม
 // coord: 'map' = พิกัดจากแหล่งข้อมูลออนไลน์, 'approx' = ระดับหมู่บ้าน/ตำบล, ไม่มี lat = ยังไม่มีพิกัด
 // พิกัดระดับหมู่บ้านและวัดบางส่วนจาก GeoNames (CC BY 4.0) https://www.geonames.org/
+// ห้ามใช้พิกัดที่อ่านจาก Google Maps (ผิดข้อกำหนดการใช้งาน) ใช้ GPS หน้างาน, OpenStreetMap, GeoNames หรือข้อมูลหน่วยงาน
 // ไม่ใส่ชื่อบุคคลหรือเบอร์โทร
 // [ชื่อ, เส้นสัญลักษณ์ 24x24] สีของแต่ละประเภทอยู่ใน styles/theme.css (--color-type-*)
 const LEARN_TYPES={
@@ -69,7 +70,7 @@ const LEARN=[
  {name:"ศูนย์ส่งเสริมการเรียนรู้ สกร.ตำบลลุโบะบือซา",type:"agency",district:"ยี่งอ",lat:6.4208,lng:101.69746,coord:"map",desc:"ศูนย์เรียนรู้ระดับตำบล เศรษฐกิจพอเพียงและเกษตรทฤษฎีใหม่ · เลี้ยงปลา เลี้ยงเป็ด ผักสวนครัว",src:"https://projects.rdpb.go.th/studyCenter/5439572590723072"},
  {name:"พิพิธภัณฑ์ท้องถิ่นขุนละหาร",type:"museum",district:"ยี่งอ",lat:6.39495,lng:101.7464,coord:"map",desc:"วิถีชีวิตและศาสตราวุธมลายู เช่น กริช ดาบ",src:"http://www2.narathiwat.go.th/nara2016/travel/detail/3",video:['lFNRuaFsdcI','สำนักข่าวไทย']},
  {name:"ส่งเสริมศิลปาชีพบ้านบลูกาสนอ",type:"wisdom",district:"ยี่งอ",lat:6.45525,lng:101.66425,coord:"approx",desc:"กลุ่มส่งเสริมศิลปาชีพ งานหัตถกรรมท้องถิ่น (ต้องตรวจสถานะปัจจุบัน)",src:"https://projects.rdpb.go.th/projects/6659776222068736/-"},
- {name:"วิทยาลัยเกษตรและเทคโนโลยีนราธิวาส มนร.",type:"agency",district:"ระแงะ",lat:6.26262,lng:101.76107,coord:"map",desc:"การศึกษาด้านเกษตร บ้านป่าไผ่ ต.ตันหยงลิมอ",src:"https://ncat.pnu.ac.th/index.php/2015-06-18-07-55-57/2015-07-08-10-29-51",video:['S_wRDb0YmfY','NL Channel']},
+ {name:"วิทยาลัยเกษตรและเทคโนโลยีนราธิวาส มนร.",type:"agency",district:"ระแงะ",lat:6.26317,lng:101.76078,coord:"map",desc:"การศึกษาด้านเกษตร บ้านป่าไผ่ ต.ตันหยงลิมอ",src:"https://ncat.pnu.ac.th/index.php/2015-06-18-07-55-57/2015-07-08-10-29-51",video:['S_wRDb0YmfY','NL Channel']},
  {name:"ศูนย์ส่งเสริมการเรียนรู้ สกร.ตำบลกาลิซา",type:"agency",district:"ระแงะ",lat:6.22483,lng:101.64999,coord:"map",desc:"ศูนย์เรียนรู้ระดับตำบล เศรษฐกิจพอเพียงและเกษตรทฤษฎีใหม่",src:"https://projects.rdpb.go.th/studyCenter/6326801701797888"},
  {name:"ศูนย์ส่งเสริมการเรียนรู้ สกร.ตำบลตันหยงมัส",type:"agency",district:"ระแงะ",lat:6.29521,lng:101.72141,coord:"map",desc:"ศูนย์เรียนรู้ระดับตำบล เศรษฐกิจพอเพียงและเกษตรทฤษฎีใหม่",src:"https://projects.rdpb.go.th/studyCenter/4637951841533952"},
  {name:"ศูนย์ส่งเสริมการเรียนรู้ สกร.ตำบลตันหยงลิมอ",type:"agency",district:"ระแงะ",lat:6.29508,lng:101.78758,coord:"map",desc:"ศูนย์เรียนรู้ระดับตำบล เศรษฐกิจพอเพียงและเกษตรทฤษฎีใหม่",src:"https://projects.rdpb.go.th/studyCenter/5763851748376576"},
@@ -116,7 +117,7 @@ const LEARN=[
  {name:"ส่งเสริมศิลปาชีพบ้านนาโงมาแย",type:"wisdom",district:"สุไหงปาดี",lat:5.99064,lng:101.86767,coord:"approx",desc:"กลุ่มส่งเสริมศิลปาชีพ งานหัตถกรรมท้องถิ่น (ต้องตรวจสถานะปัจจุบัน)",src:"https://projects.rdpb.go.th/projects/5533876315226112/-"},
  {name:"ส่งเสริมศิลปาชีพวัดลอยประดิษฐ์ (บ้านโต๊ะเด็ง)",type:"wisdom",district:"สุไหงปาดี",lat:6.11715,lng:101.85873,coord:"map",desc:"กลุ่มส่งเสริมศิลปาชีพ งานหัตถกรรมท้องถิ่น (ต้องตรวจสถานะปัจจุบัน)",src:"https://projects.rdpb.go.th/projects/6096826268647424/-"},
  {name:"ศูนย์เรียนรู้เศรษฐกิจพอเพียงและเกษตรทฤษฎีใหม่ กศน.ตำบลสุไหงโก-ลก",type:"career",district:"สุไหงโก-ลก",lat:6.0123,lng:101.9579,coord:"map",desc:"แหล่งเรียนรู้เศรษฐกิจพอเพียงและการเกษตร",src:"https://projects.rdpb.go.th/studyCenter/5935922902204416"},
- {name:"วิทยาลัยการอาชีพตากใบ มนร.",type:"agency",district:"ตากใบ",lat:6.25213,lng:102.00523,coord:"map",desc:"อาชีวศึกษา บ้านทุ่งฝ้าย ต.บางขุนทอง",src:"https://www.pnu.ac.th/address2/"},
+ {name:"วิทยาลัยการอาชีพตากใบ มนร.",type:"agency",district:"ตากใบ",lat:6.24567,lng:102.00997,coord:"approx",desc:"อาชีวศึกษา บ้านทุ่งฝ้าย ต.บางขุนทอง",src:"https://www.pnu.ac.th/address2/"},
  {name:"ศูนย์ส่งเสริมการเรียนรู้ สกร.ตำบลพร่อน",type:"agency",district:"ตากใบ",lat:6.23723,lng:102.02196,coord:"map",desc:"ศูนย์เรียนรู้ระดับตำบล เศรษฐกิจพอเพียงและเกษตรทฤษฎีใหม่",src:"https://projects.rdpb.go.th/studyCenter/4826584389255168"},
  {name:"ศูนย์ส่งเสริมการเรียนรู้ สกร.ตำบลศาลาใหม่",type:"agency",district:"ตากใบ",lat:6.2693,lng:102.01018,coord:"map",desc:"ศูนย์เรียนรู้ระดับตำบล เศรษฐกิจพอเพียงและเกษตรทฤษฎีใหม่",src:"https://projects.rdpb.go.th/studyCenter/5245631857688576"},
  {name:"ศูนย์ส่งเสริมการเรียนรู้ สกร.ตำบลเกาะสะท้อน",type:"agency",district:"ตากใบ",lat:6.20922,lng:102.04521,coord:"map",desc:"ศูนย์เรียนรู้ระดับตำบล เศรษฐกิจพอเพียงและเกษตรทฤษฎีใหม่",src:"https://projects.rdpb.go.th/studyCenter/6515434249519104"},
