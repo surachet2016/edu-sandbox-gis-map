@@ -12,7 +12,7 @@
   '<details class="card"><summary><h2>อำเภอ</h2></summary><div class="ds"></div></details>'+
   '<section class="card"><h2>รายการ <small class="n"></small></h2><div class="list"></div></section>'+
   '<section class="card"><small>รวบรวมจากอินเทอร์เน็ต ยังไม่ได้ตรวจภาคสนาม · หมุดขอบประ = พิกัดโดยประมาณ</small></section>';
- const el=s=>pane.querySelector(s),layer=L.markerClusterGroup({maxClusterRadius:30,showCoverageOnHover:false,iconCreateFunction:c=>L.divIcon({className:'lcl',html:'<span>'+c.getChildCount()+'</span>',iconSize:[34,34]})}),areas=L.layerGroup();
+ const el=s=>pane.querySelector(s),layer=L.markerClusterGroup({maxClusterRadius:30,animate:MOVE,showCoverageOnHover:false,iconCreateFunction:c=>L.divIcon({className:'lcl',html:'<span>'+c.getChildCount()+'</span>',iconSize:[34,34]})}),areas=L.layerGroup();
 
  // สัญลักษณ์ประเภท ใช้ชุดเดียวกันทั้งหมุด ตัวกรอง และรายการ สีอยู่ที่ class lb-<ประเภท> ใน styles/
  const badge=(t,cls='')=>'<span class="lb lb-'+t+' '+cls+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+LEARN_TYPES[t][1]+'"/></svg></span>';
@@ -38,9 +38,10 @@
   d.innerHTML=badge(p.type)+'<span>'+no+'. '+esc(p.name)+'<small>'+esc(tname)+' · อ.'+esc(p.district)+note+(pos?' · <span class="warn">'+pos+'</span>':'')+'</small></span>';
   // รายการไม่มีพิกัด: ซูมไปอำเภอและเปิดรายละเอียดกลางอำเภอ
   d.onclick=()=>{closeSide();
-   if(m)layer.zoomToShowLayer(m,()=>{map.setView([p.lat,p.lng],Math.max(map.getZoom(),14));m.openPopup();});
-   else{const b=L.geoJSON(ALL[p.district]).getBounds();map.fitBounds(b.pad(.08));L.popup().setLatLng(b.getCenter()).setContent(html).openOn(map);}};
+   if(m)FX.visit(map,layer,m,14);
+   else{const b=L.geoJSON(ALL[p.district]).getBounds();FX.fit(map,b.pad(.08),{},()=>active&&L.popup().setLatLng(b.getCenter()).setContent(html).openOn(map));}};
   el('.list').appendChild(d);
+  if(m)FX.link(m,[d],()=>layer.hasLayer(m)?layer.getVisibleParent(m):null);
   return {p,m,d};
  });
 
@@ -49,14 +50,15 @@
   layer.clearLayers();areas.clearLayers();
   let shownN=0;const vis=[];
   rows.forEach(r=>{const v=match(r)&&onType[r.p.type]&&onD[r.p.district];r.d.hidden=!v;if(v){shownN++;if(r.m)vis.push(r.m);}});layer.addLayers(vis);
-  el('.n').textContent=shownN+'/'+rows.length+' แห่ง';
-  types.forEach(t=>typeN[t].textContent=rows.filter(r=>r.p.type===t&&onD[r.p.district]&&match(r)).length);
+  FX.text(el('.n'),shownN+'/'+rows.length+' แห่ง');
+  types.forEach(t=>FX.text(typeN[t],''+rows.filter(r=>r.p.type===t&&onD[r.p.district]&&match(r)).length));
   Object.entries(ALL).forEach(([k,geo])=>{
    const n=rows.filter(r=>r.p.district===k&&onType[r.p.type]&&match(r)).length,out=NOJOIN.includes(k),col=out?'#666':'#b00020';
-   distN[k].textContent=n;
+   FX.text(distN[k],''+n);
    if(!onD[k])return;
-   const g=L.geoJSON(geo,{interactive:false,style:{color:col,weight:2.4,dashArray:'7 5',fillColor:col,fillOpacity:out?.18:.05}}).addTo(areas);
-   L.marker(g.getBounds().getCenter(),{interactive:false,icon:L.divIcon({className:'dlab',iconSize:[0,0],html:'<span'+(out?' class="out"':'')+'>อ.'+esc(k)+' · '+n+' แห่ง'+(out?' · ไม่เข้าร่วม':'')+'</span>'})}).addTo(areas);
+   const g=L.geoJSON(geo,{style:{className:'area area-info',color:col,weight:2.4,dashArray:'7 5',fillColor:col,fillOpacity:out?.18:.05}}).addTo(areas);
+   const label=L.marker(g.getBounds().getCenter(),{interactive:false,icon:L.divIcon({className:'dlab',iconSize:[0,0],html:'<span'+(out?' class="out"':'')+'>อ.'+esc(k)+' · '+n+' แห่ง'+(out?' · ไม่เข้าร่วม':'')+'</span>'})}).addTo(areas);
+   g.on('mouseover mouseout',e=>FX.area(label,e.type==='mouseover'));
   });
  }
 
@@ -74,6 +76,7 @@
   map.closePopup();
   if(on){hadDist=map.hasLayer(distGroup);map.removeLayer(distGroup);ring.remove();schools(el('.withsc').checked);areas.addTo(map);layer.addTo(map);draw();}
   else{map.removeLayer(areas);map.removeLayer(layer);if(hadDist)map.addLayer(distGroup);schools(true);refresh();}
+  FX.drop(map);
  }
  [...tabs.children].forEach((b,i)=>b.onclick=()=>show(i===1));
  el('input[type=search]').oninput=e=>{q=e.target.value.trim().toLowerCase();draw();};
@@ -82,6 +85,6 @@
  el('.lreset').onclick=()=>{
   [onType,onD].forEach(on=>Object.keys(on).forEach(k=>on[k]=true));q='';
   el('input[type=search]').value='';pane.querySelectorAll('.chk input').forEach(c=>c.checked=true);
-  el('.withsc').checked=false;schools(false);map.closePopup();draw();map.fitBounds(provCase.getBounds().pad(.03));
+  el('.withsc').checked=false;schools(false);map.closePopup();draw();FX.fit(map,provCase.getBounds().pad(.03));
  };
 })();

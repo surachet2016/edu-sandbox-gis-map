@@ -24,7 +24,7 @@ const LEARN=[
  {name:'ศูนย์วิจัยและศึกษาธรรมชาติป่าพรุสิรินธร (ป่าพรุโต๊ะแดง)',type:'nature',district:'สุไหงโก-ลก',lat:6.07257,lng:101.96558,coord:'map',desc:'ระบบนิเวศป่าพรุ มีเส้นทางศึกษาธรรมชาติ',src:'https://www.touronthai.com/travelguide/placeinfo.php?id=3287',video:['mv0Yzv0i83E','Eat & Travel Channel']},
  {name:'ศาลเจ้าแม่โต๊ะโมะ (สุไหงโก-ลก)',type:'culture',district:'สุไหงโก-ลก',lat:6.02347,lng:101.96647,coord:'map',desc:'ความเชื่อและวัฒนธรรมชาวไทยเชื้อสายจีน',src:OSM+'node/3406594105',video:['NrdFzqudSuw','Running notebook']},
  {name:'น้ำตกสิรินธร (ฮาลา-บาลา)',type:'nature',district:'แว้ง',lat:5.80214,lng:101.82742,coord:'map',desc:'ป่าดิบชื้นในเขตรักษาพันธุ์สัตว์ป่าฮาลา-บาลา',src:'https://mgronline.com/travel/detail/9590000110516',video:['XlFODeVj1Og','Eat & Travel Channel']},
- {name:'น้ำตกซีโป',type:'nature',district:'ระแงะ',lat:6.27152,lng:101.64010,coord:'map',desc:'น้ำตกธรรมชาติ',src:OSM+'node/1188082768',video:['dBbr53W499A','บังชัย_ไปไหนว่ะ']},
+ {name:'น้ำตกซีโป',type:'nature',district:'ระแงะ',lat:6.27152,lng:101.64010,coord:'map',desc:'น้ำตกธรรมชาติ',src:OSM+'node/1188082768',video:['zMgV84-i0QM','หมีโดด Mode "ท่องเที่ยว"']},
  {name:'กลุ่มทำไม้กวาดดอกหญ้า ต.กาหลง',type:'wisdom',district:'ศรีสาคร',desc:'ภูมิปัญญาการทำไม้กวาดดอกหญ้า',src:'https://islocal.ru.ac.th/images/is_pdf/is_60/balgees.pdf'},
  {name:'สวนกาญจนาภิเษก',type:'nature',district:'รือเสาะ',lat:6.38986,lng:101.51697,coord:'map',desc:'สวนสาธารณะและพื้นที่พรุ',src:'https://www.ruesoa.go.th/travel'},
  {name:'สถานีรถไฟรือเสาะ',type:'culture',district:'รือเสาะ',lat:6.39399,lng:101.51537,coord:'map',desc:'ประวัติชุมชนและการคมนาคม',src:'https://www.ruesoa.go.th/travel',video:['i1IVBM-k4lc','feelthai']},

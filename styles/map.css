@@ -9,3 +9,4 @@
 @import "./components.css" layer(components);
 /* อยู่นอก layer โดยตั้งใจ: CSS ของ Leaflet ไม่มี layer จึงชนะทุกกฎที่อยู่ใน layer */
 @import "./leaflet.css";
+@import "./effects.css";
