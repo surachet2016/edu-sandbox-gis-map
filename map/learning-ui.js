@@ -11,7 +11,7 @@
   '<details class="card" open><summary><h2>ประเภท</h2></summary><div class="types"></div></details>'+
   '<details class="card"><summary><h2>อำเภอ</h2></summary><div class="ds"></div></details>'+
   '<section class="card"><h2>รายการ <small class="n"></small></h2><div class="list"></div></section>'+
-  '<section class="card"><small>รวบรวมจากอินเทอร์เน็ต ยังไม่ได้ตรวจภาคสนาม · หมุดขอบประ = พิกัดโดยประมาณ</small></section>';
+  '<section class="card"><small>รวบรวมจากอินเทอร์เน็ต ยังไม่ได้ตรวจภาคสนาม · หมุดขอบประ = พิกัดโดยประมาณ<br>พิกัดบางส่วนจาก <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</small></section>';
  const el=s=>pane.querySelector(s),layer=L.markerClusterGroup({maxClusterRadius:30,animate:MOVE,showCoverageOnHover:false,iconCreateFunction:c=>L.divIcon({className:'lcl',html:'<span>'+c.getChildCount()+'</span>',iconSize:[30,30]})}),areas=L.layerGroup();
 
  // สัญลักษณ์ประเภท ใช้ชุดเดียวกันทั้งหมุด ตัวกรอง และรายการ สีอยู่ที่ class lb-<ประเภท> ใน styles/
