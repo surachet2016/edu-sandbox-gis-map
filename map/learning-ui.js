@@ -86,4 +86,5 @@
   el('input[type=search]').value='';pane.querySelectorAll('.chk input').forEach(c=>c.checked=true);
   el('.withsc').checked=false;schools(false);map.closePopup();draw();FX.fit(map,HOME);
  };
+ if(location.hash==='#learning')show(true); // ลิงก์จากหน้าแรก
 })();

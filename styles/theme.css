@@ -8,7 +8,7 @@
   /* px ไม่ใช่ rem เพราะ html ตั้งขนาดตัวอักษรไว้ 14px */
   --spacing: 4px;
   --breakpoint-desk: 761px;
-  --font-sans: system-ui, "Noto Sans Thai", sans-serif;
+  --font-sans: "Noto Sans Thai", system-ui, sans-serif;
 
   /* สีหลัก */
   --color-white: #fff;

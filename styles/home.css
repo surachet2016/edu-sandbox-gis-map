@@ -1,0 +1,69 @@
+/*! สร้างจาก styles/home.css ด้วย `npm run css` ห้ามแก้ไฟล์ home.css ที่โฟลเดอร์หลักโดยตรง */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./theme.css";
+@import "./fonts.css";
+
+*, ::before, ::after { box-sizing: border-box; }
+html { text-size-adjust: 100%; }
+body { @apply m-0 bg-side font-sans text-ink; font-size: 16px; line-height: 1.65; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: 3px; }
+.wrap { @apply mx-auto max-w-[1080px] px-6 max-desk:px-4; }
+
+/* ส่วนบน: ข้อความซ้าย แผนที่จังหวัดขวา */
+.top { @apply text-white; background: linear-gradient(135deg, var(--color-navy), var(--color-primary)); }
+.top .wrap { @apply grid items-center gap-x-12 gap-y-8 pt-14 pb-10; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); @variant max-desk { @apply grid-cols-1 pt-9 pb-8; } }
+h1 { @apply m-0 font-bold; font-size: clamp(28px, 4.4vw, 44px); line-height: 1.3; }
+h1 span, main p span { display: inline-block; } /* กันตัดบรรทัดกลางคำ */
+.sub { @apply mx-0 mt-2 mb-0 font-semibold; font-size: clamp(16px, 2vw, 20px); color: #ffd98a; }
+.lead { @apply mx-0 mt-4 mb-0 max-w-[46ch]; color: #dbe5f7; }
+.go { @apply mt-7 flex flex-wrap gap-3; }
+.go a { @apply inline-flex min-h-12 items-center justify-center rounded-lg border border-solid border-white px-5 font-semibold no-underline max-desk:w-full; }
+.go a:hover { background: rgb(255 255 255 / .14); }
+.go .main { @apply bg-white text-navy; }
+.go .main:hover { background: #dbe5f7; }
+
+.prov { @apply m-0 max-desk:mx-auto max-desk:max-w-[340px]; }
+.prov svg { @apply block h-auto w-full; }
+.prov path { fill: rgb(255 255 255 / .13); stroke: rgb(255 255 255 / .6); stroke-width: 1; stroke-linejoin: round; }
+.prov .out { fill: rgb(255 255 255 / .04); stroke-dasharray: 4 3; }
+.prov .l { fill: #8fc7ff; }
+.prov .s { fill: var(--color-highlight); stroke: var(--color-navy); stroke-width: 1.2; }
+.prov figcaption { @apply mt-3 flex flex-wrap justify-center gap-x-5 text-md; color: #dbe5f7; }
+.prov i { @apply mr-1.5 inline-block size-2.5 rounded-[50%]; background: #8fc7ff; }
+.prov i.s { background: var(--color-highlight); }
+@media (prefers-reduced-motion: no-preference) {
+  .prov circle { animation: dot .5s both; animation-delay: calc(var(--d) * 1ms); }
+  @keyframes dot { from { opacity: 0; translate: 0 -14px; } }
+}
+
+/* ตัวเลขสรุป */
+.nums { @apply m-0 grid grid-cols-4 gap-y-5 max-desk:grid-cols-2; grid-column: 1 / -1; border-top: 1px solid rgb(255 255 255 / .25); padding-top: 24px; }
+.nums div { @apply flex flex-col-reverse; }
+.nums dt { @apply text-base; color: #dbe5f7; }
+.nums dd { @apply m-0 font-bold; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.25; font-variant-numeric: tabular-nums; }
+
+/* ประเภทแหล่งเรียนรู้ */
+main { @apply py-12 max-desk:py-9; }
+h2 { @apply m-0 text-navy; font-size: 24px; line-height: 1.35; }
+main p { @apply mx-0 mt-1 mb-0 max-w-[62ch] text-ink-tab; }
+.types { @apply mx-0 mt-6 mb-0 grid list-none grid-cols-3 gap-x-8 gap-y-0 p-0 max-desk:grid-cols-1; }
+.types li { @apply flex items-center gap-3 border-0 border-t border-solid border-line-input py-3.5 text-lg; }
+.types b { @apply ml-auto; font-variant-numeric: tabular-nums; }
+.types svg { @apply size-9 flex-none rounded-[50%] p-2; background: var(--c); fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.types .t-agency svg { stroke: var(--color-type-agency-ink); }
+.t-nature { --c: var(--color-type-nature); }
+.t-culture { --c: var(--color-type-culture); }
+.t-career { --c: var(--color-type-career); }
+.t-wisdom { --c: var(--color-type-wisdom); }
+.t-museum { --c: var(--color-type-museum); }
+.t-agency { --c: var(--color-type-agency); }
+
+.proto { @apply mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 rounded-xl bg-white px-6 py-5 shadow-card max-desk:mt-9 max-desk:px-4; }
+.proto h2 { @apply text-xl; }
+.proto a { @apply inline-flex min-h-11 items-center font-semibold text-primary; }
+
+footer { @apply border-0 border-t border-solid border-line-input py-6 text-md text-ink-tab; }
+footer p { @apply m-0 max-w-[80ch]; }

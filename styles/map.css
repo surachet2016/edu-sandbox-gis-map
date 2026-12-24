@@ -5,6 +5,7 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @import "./theme.css";
+@import "./fonts.css";
 @import "./layout.css" layer(components);
 @import "./components.css" layer(components);
 /* อยู่นอก layer โดยตั้งใจ: CSS ของ Leaflet ไม่มี layer จึงชนะทุกกฎที่อยู่ใน layer */

@@ -2,7 +2,8 @@
   "name": "edu-sandbox-gis-map",
   "private": true,
   "scripts": {
-    "css": "tailwindcss -i styles/map.css -o map/style.css",
+    "css": "tailwindcss -i styles/map.css -o map/style.css && tailwindcss -i styles/home.css -o home.css",
+    "home": "node tools/home.mjs",
     "css:watch": "tailwindcss -i styles/map.css -o map/style.css --watch"
   },
   "devDependencies": {

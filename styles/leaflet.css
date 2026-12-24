@@ -4,6 +4,7 @@
 .leaflet-top.leaflet-left { @apply max-desk:top-12; }
 
 /* หมุดโรงเรียน สีมาจาก JavaScript ผ่าน --c */
+.leaflet-container { @apply font-sans; }
 .pin {
   background: none;
   @apply border-0;
