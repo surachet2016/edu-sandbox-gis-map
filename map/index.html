@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
-<link rel="stylesheet" href="style.css"></head><body><header class="hero"><h1>ระบบสารสนเทศภูมิศาสตร์<wbr>สถานศึกษานำร่อง</h1><p class="subtitle">พื้นที่นวัตกรรมการศึกษาจังหวัดนราธิวาส 2569</p><p id="total"></p></header>
+<link rel="stylesheet" href="style.css"></head><body><header class="hero"><h1>ระบบสารสนเทศภูมิศาสตร์<wbr>สถานศึกษานำร่อง</h1><p class="subtitle">พื้นที่นวัตกรรมการศึกษาจังหวัดนราธิวาส 2569</p><p id="total"></p><time class="clock" hidden></time></header><script src="../clock.js"></script>
 <div id="app">
 <button id="tog">☰ ชั้นข้อมูล</button>
 <div id="side">
@@ -26,7 +26,8 @@
 <div class="tools"><span>สีหมุดตาม</span><div class="seg"><button type="button" data-mode="aff" aria-pressed="true">สังกัด</button><button type="button" data-mode="dist" aria-pressed="false">อำเภอ</button></div><button type="button" class="reset" id="reset">ล้างตัวเลือก</button></div></div>
 <section class="card"><h2>ขนาดโรงเรียน <small>กดเพื่อดูเฉพาะขนาดนั้น</small></h2><div class="sum" id="sum"></div></section>
 <details class="card" open><summary><h2>เขต/สังกัด</h2></summary><div id="groups"></div></details>
-<details class="card" open><summary><h2>อำเภอ</h2></summary><div id="dists"></div></details></div>
+<details class="card" open><summary><h2>อำเภอ</h2></summary><div id="dists"></div></details>
+<footer class="foot"><span>© 2569 ทีมพัฒนาแผนที่สถานศึกษานำร่อง นราธิวาส <span>สงวนลิขสิทธิ์เฉพาะการออกแบบ โค้ด และเนื้อหาที่ทีมจัดทำ</span></span><a href="../">หน้าแรก</a></footer></div>
 <div id="map"></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>

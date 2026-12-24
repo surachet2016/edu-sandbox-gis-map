@@ -5,16 +5,43 @@ body { @apply flex flex-col; }
 #map { @apply flex-1; }
 
 .hero {
-  @apply flex-none px-4 py-3 text-center text-white max-desk:px-2.5 max-desk:py-2;
+  @apply relative flex-none px-4 py-3 text-center text-white max-desk:px-2.5 max-desk:py-2;
   background: linear-gradient(135deg, var(--color-navy), var(--color-primary));
   h1 { @apply m-0 text-2xl leading-[1.35] max-desk:text-lg max-desk:leading-[1.35]; }
   .subtitle { @apply mx-0 mt-0.5 mb-0 text-lg max-desk:text-sm; }
   #total { @apply mx-0 mt-1 mb-0 text-sm opacity-85; }
 }
 
+/* นาฬิกา: จอกว้างอยู่ขวาของหัวเว็บ จอแคบเป็นบรรทัดเล็กใต้หัวเรื่อง */
+.clock {
+  @apply text-sm;
+  font-variant-numeric: tabular-nums;
+  &[hidden], .dl { display: none; }
+  b { @apply font-semibold; }
+  i { font-style: normal; }
+  @variant desk {
+    @apply absolute top-1/2 right-4 flex -translate-y-1/2 flex-col items-end;
+    .tm { @apply text-xl leading-[1.35]; }
+    @media (width >= 960px) { .dl { display: inline; } .ds { display: none; } }
+  }
+  @variant max-desk {
+    @apply mt-0.5 block;
+    &[hidden], i { display: none; }
+    .ds::after { content: " · "; }
+  }
+}
+
+/* ลิขสิทธิ์: อยู่ในเมนูซ้ายเพื่อไม่ให้แผนที่เตี้ยลง จอกว้างตรึงไว้ล่างสุด จอแคบอยู่ท้ายรายการ */
+.foot {
+  @apply flex items-end justify-between gap-3 px-4 pt-1 pb-5 text-2xs text-ink-tab max-desk:block;
+  @variant desk { @apply sticky bottom-0 z-2 border-0 border-t border-solid border-line-side bg-side py-2; }
+  span span { display: block; }
+  a { @apply flex-none text-primary max-desk:inline-block max-desk:py-2 max-desk:text-md; }
+}
+
 /* แถบซ้าย: บนจอแคบเป็นลิ้นชัก เปิดด้วยปุ่ม #tog */
 #side {
-  @apply w-[340px] flex-none overflow-auto border-0 border-r border-solid border-line-side bg-side;
+  @apply w-[340px] flex-none overflow-auto border-0 border-r border-solid border-line-side bg-side desk:scroll-pb-15;
   @variant max-desk {
     @apply absolute z-[1100] h-full w-[85%] max-w-[340px];
     transform: translateX(-100%);

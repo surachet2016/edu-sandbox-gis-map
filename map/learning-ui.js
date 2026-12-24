@@ -4,7 +4,7 @@
  school.append(...side.childNodes);pane.hidden=true;pane.className='lpane';
  const tabs=document.createElement('div');tabs.className='tabs';
  tabs.innerHTML='<button type="button" aria-pressed="true">โรงเรียน</button><button type="button" aria-pressed="false">แหล่งเรียนรู้</button>';
- side.append(tabs,school,pane);
+ side.append(tabs,school,pane,school.querySelector('.foot')); // ลิขสิทธิ์อยู่ท้ายเมนูทั้งสองแท็บ
  const NOJOIN=Object.keys(NODIST),ALL={...DIST,...NODIST},types=Object.keys(LEARN_TYPES);
  const onType=allOn(types),onD=allOn(Object.keys(ALL));let q='',active=false;
  pane.innerHTML='<div class="bar"><label class="search"><input type="search" placeholder="ค้นหาชื่อ ตำบล อำเภอ หรือเรื่องที่เรียน" aria-label="ค้นหาแหล่งเรียนรู้"></label><div class="tools"><label><input type="checkbox" class="withsc"> แสดงโรงเรียนร่วมด้วย</label><button type="button" class="reset lreset">ล้างตัวเลือก</button></div></div>'+

@@ -101,6 +101,7 @@
     flex: 1;
   }
   .hero {
+    position: relative;
     flex: none;
     padding-inline: calc(var(--spacing) * 4);
     padding-block: calc(var(--spacing) * 3);
@@ -143,6 +144,97 @@
       opacity: 85%;
     }
   }
+  .clock {
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    &[hidden], .dl {
+      display: none;
+    }
+    b {
+      --tw-font-weight: var(--font-weight-semibold);
+      font-weight: var(--font-weight-semibold);
+    }
+    i {
+      font-style: normal;
+    }
+    @media (width >= 761px) {
+      position: absolute;
+      top: calc(1 / 2 * 100%);
+      right: calc(var(--spacing) * 4);
+      display: flex;
+      --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
+      translate: var(--tw-translate-x) var(--tw-translate-y);
+      flex-direction: column;
+      align-items: flex-end;
+      .tm {
+        font-size: var(--text-xl);
+        --tw-leading: 1.35;
+        line-height: 1.35;
+      }
+      @media (width >= 960px) {
+        .dl {
+          display: inline;
+        }
+        .ds {
+          display: none;
+        }
+      }
+    }
+    @media (width < 761px) {
+      margin-top: calc(var(--spacing) * 0.5);
+      display: block;
+      &[hidden], i {
+        display: none;
+      }
+      .ds::after {
+        content: " · ";
+      }
+    }
+  }
+  .foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 3);
+    padding-inline: calc(var(--spacing) * 4);
+    padding-top: var(--spacing);
+    padding-bottom: calc(var(--spacing) * 5);
+    font-size: var(--text-2xs);
+    color: var(--color-ink-tab);
+    @media (width < 761px) {
+      display: block;
+    }
+    @media (width >= 761px) {
+      position: sticky;
+      bottom: 0px;
+      z-index: 2;
+      border-style: var(--tw-border-style);
+      border-width: 0px;
+      border-top-style: var(--tw-border-style);
+      border-top-width: 1px;
+      --tw-border-style: solid;
+      border-style: solid;
+      border-color: var(--color-line-side);
+      background-color: var(--color-side);
+      padding-block: calc(var(--spacing) * 2);
+    }
+    span span {
+      display: block;
+    }
+    a {
+      flex: none;
+      color: var(--color-primary);
+      @media (width < 761px) {
+        display: inline-block;
+      }
+      @media (width < 761px) {
+        padding-block: calc(var(--spacing) * 2);
+      }
+      @media (width < 761px) {
+        font-size: var(--text-md);
+      }
+    }
+  }
   #side {
     width: 340px;
     flex: none;
@@ -155,6 +247,9 @@
     border-style: solid;
     border-color: var(--color-line-side);
     background-color: var(--color-side);
+    @media (width >= 761px) {
+      scroll-padding-bottom: calc(var(--spacing) * 15);
+    }
     @media (width < 761px) {
       position: absolute;
       z-index: 1100;
@@ -1105,6 +1200,25 @@
   syntax: "*";
   inherits: false;
 }
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
 @property --tw-border-style {
   syntax: "*";
   inherits: false;
@@ -1175,14 +1289,14 @@
   inherits: false;
   initial-value: 0 0 #0000;
 }
-@property --tw-font-weight {
-  syntax: "*";
-  inherits: false;
-}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
       --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
       --tw-border-style: solid;
       --tw-shadow: 0 0 #0000;
       --tw-shadow-color: initial;
@@ -1198,7 +1312,6 @@
       --tw-ring-offset-width: 0px;
       --tw-ring-offset-color: #fff;
       --tw-ring-offset-shadow: 0 0 #0000;
-      --tw-font-weight: initial;
     }
   }
 }

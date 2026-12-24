@@ -19,9 +19,11 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/noto-sans-thai.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="home.css">
+<script src="clock.js" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
+<time class="clock" hidden></time>
 <div>
 <h1><span>ระบบสารสนเทศ</span><span>ภูมิศาสตร์</span><span>สถานศึกษานำร่อง</span></h1>
 <p class="sub">พื้นที่นวัตกรรมการศึกษาจังหวัดนราธิวาส 2569</p>
@@ -40,8 +42,11 @@
 <li class="t-wisdom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 12h16M12 4v16M8 4v8M16 12v8M12 8h8M4 16h8"/></svg>ภูมิปัญญาท้องถิ่นและหัตถกรรม<b>16</b></li>
 <li class="t-museum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>ห้องสมุด พิพิธภัณฑ์ และวิทยาศาสตร์<b>7</b></li>
 <li class="t-agency"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg>สถาบันการศึกษาและศูนย์ สกร.<b>67</b></li><!--/types--></ul>
-<section class="proto"><div><h2>ต้นแบบหน้าจอระบบดูแลผู้เรียน</h2><p>ตัวอย่าง 6 หน้าจอ ใช้ข้อมูลจำลองทั้งหมด</p></div><a href="ux-prototype/">เปิดต้นแบบ</a></section>
 </main>
-<footer><div class="wrap"><p>ข้อมูลเป็นฉบับร่าง จำนวนนักเรียนมาจากรายงาน SAR ข้อมูลเปิดของ สพฐ. และการสำรวจของทีมงาน ซึ่งเก็บคนละปี ส่วนแหล่งเรียนรู้รวบรวมจากอินเทอร์เน็ตและยังไม่ได้ตรวจภาคสนาม ควรติดต่อสถานที่ก่อนเดินทาง</p></div></footer>
+<footer><div class="wrap">
+<p class="own"><b>© 2569 ทีมพัฒนาแผนที่สถานศึกษานำร่อง นราธิวาส</b> สงวนลิขสิทธิ์เฉพาะการออกแบบ โค้ด และเนื้อหาที่ทีมจัดทำ</p>
+<nav aria-label="ลิงก์ท้ายหน้า"><a href="map/">แผนที่โรงเรียน</a><a href="map/#learning">แหล่งเรียนรู้</a></nav>
+<p>ข้อมูลแผนที่ © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> พิกัดบางส่วนจาก <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) คลิปและข้อมูลจากแหล่งอื่นเป็นของเจ้าของเดิม</p>
+<p>ข้อมูลเป็นฉบับร่าง จำนวนนักเรียนมาจากรายงาน SAR ข้อมูลเปิดของ สพฐ. และการสำรวจของทีมงาน ซึ่งเก็บคนละปี ส่วนแหล่งเรียนรู้รวบรวมจากอินเทอร์เน็ตและยังไม่ได้ตรวจภาคสนาม ควรติดต่อสถานที่ก่อนเดินทาง</p></div></footer>
 </body>
 </html>
