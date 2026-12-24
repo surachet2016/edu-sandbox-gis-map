@@ -59,6 +59,7 @@
     --radius-tab: 9px;
     --radius-lg: 10px;
     --radius-xl: 12px;
+    --shadow-float: 0 1px 4px rgb(0 0 0 / .4);
   }
 }
 @layer utilities;
@@ -780,6 +781,40 @@
     --tw-leading: 1.45;
     line-height: 1.45;
     color: var(--color-ink-note);
+  }
+}
+.pin svg, .lpin .lb, .marker-cluster div, .lcl span {
+  transition: scale .15s;
+}
+.pin svg {
+  transform-origin: 50% 100%;
+}
+.pin.hl svg, .lpin.hl .lb {
+  scale: 1.25;
+}
+.marker-cluster.hl div, .lcl.hl span {
+  scale: 1.15;
+  box-shadow: 0 0 0 4px var(--color-highlight);
+}
+.lit {
+  background: var(--color-highlight-soft);
+}
+.area {
+  transition: fill-opacity .2s;
+}
+.area:hover {
+  fill-opacity: .32;
+}
+.area-info {
+  cursor: inherit;
+}
+.dlab.hl span {
+  background: #fff;
+  box-shadow: var(--shadow-float);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin svg, .lpin .lb, .marker-cluster div, .lcl span, .area {
+    transition: none;
   }
 }
 @property --tw-leading {

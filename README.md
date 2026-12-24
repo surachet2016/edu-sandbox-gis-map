@@ -12,8 +12,10 @@
 ## แก้หน้าตาแผนที่ (CSS)
 CSS อยู่ใน `styles/` เขียนด้วย Tailwind v4 แล้วสร้างเป็น `map/style.css` (commit ไฟล์นี้ด้วย ห้ามแก้โดยตรง)
 
-- `theme.css` สี ขนาดตัวอักษร เงา · `layout.css` โครงหน้า · `components.css` เมนูซ้าย · `leaflet.css` สิ่งที่อยู่บนแผนที่
+- `theme.css` สี ขนาดตัวอักษร เงา · `layout.css` โครงหน้า · `components.css` เมนูซ้าย · `leaflet.css` สิ่งที่อยู่บนแผนที่ · `effects.css` ลูกเล่น
 - ครั้งแรก: `npm install`
 - หลังแก้ CSS: `npm run css` หรือเปิด `npm run css:watch` ทิ้งไว้ระหว่างแก้
 
 `.vercelignore` ซ่อนไฟล์เครื่องมือจาก Vercel เว็บจึงยังเป็น static ไม่มีขั้นตอน build
+
+การเคลื่อนไหวของแผนที่อยู่ใน `map/effects.js` ถ้าเอาไฟล์นี้ออก แผนที่ยังใช้งานได้แบบไม่มีลูกเล่น
